@@ -1,0 +1,13 @@
+{
+  "name": "swarm-task-recruitment",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Swarm Task Recruitment (STR) - ERC draft, reference implementation, vectors and evidence tooling",
+  "license": "CC0-1.0",
+  "scripts": {
+    "vectors": "node tools/vectors.js"
+  },
+  "dependencies": {
+    "ethers": "6.13.4"
+  }
+}

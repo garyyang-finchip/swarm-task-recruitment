@@ -1,0 +1,7 @@
+# Vendored test fixtures (unmodified)
+
+- `swarm-ai/` — the ERC-8447 reference contracts (`SwarmRegistry.sol` with `LifecycleLib`, `MembershipLib`, `ResourceLib`, `SpecValidator`, the swarm account, `AllowlistEligibility` and the collective-decision adapter `SwarmDecisionAdapter`), copied verbatim from https://github.com/garyyang-finchip/swarm-ai-framework `assets/erc-8447/contracts` at commit `ff5b67e` (revision 2.5), so that the placement sink is tested against the real swarm kernel: `admit`, `substitute`, `joinBySig`, phases, boundaries, amendments and the exit window.
+- `task-token/` — the ERC-8414 token-bound task tender kernel (`TaskToken.sol`, `TaskVault.sol`, `interfaces/`), copied verbatim from https://github.com/garyyang-finchip/task-token-standard, so that the obligation source is tested against the real kernel's task versions, update authority, freeze and cancel paths and acceptance records.
+- `acdf/` — the ERC-8436 reference registries (`ACDFTypes.sol`, `ACDFPolicyRegistry.sol`, `ACDFRegistry.sol`, `interfaces/`, `libraries/`), copied verbatim from `ethereum/ERCs` `assets/erc-8436/contracts`, so that Case C's charter amendment is decided by the real collective-decision kernel through the ERC-8447 decision adapter.
+
+They are test fixtures only (CC0-1.0); they are not part of the proposal's assets. The same three kernels are the **live** contracts the Sepolia evidence run acted on (`docs/sepolia-evidence.md`).
