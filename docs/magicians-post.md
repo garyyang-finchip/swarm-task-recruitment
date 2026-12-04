@@ -2,7 +2,7 @@
 
 Category: ERCs. Title: **[Draft ERC] Swarm Task Recruitment — calls, rounds, assents and placement receipts that bind a task version to the seats of a swarm**
 
-To be posted once the ethereum/ERCs pull request is open; the topic URL becomes the ERC's `discussions-to` and the pull request is linked from the first post.
+Posted 2026-12-05 as Ethereum Magicians topic 30609 (`https://ethereum-magicians.org/t/draft-erc-swarm-task-recruitment-calls-rounds-assents-and-placement-receipts-that-bind-a-task-version-to-the-seats-of-a-swarm/30609`), which is the ERC's `discussions-to`. The ethereum/ERCs pull request is linked from the first post once it is open.
 
 ---
 
