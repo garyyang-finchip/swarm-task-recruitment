@@ -1,0 +1,45 @@
+{
+  "batch": 4,
+  "nextAfter": 34,
+  "waitUntil": null,
+  "txs": [
+    {
+      "index": 30,
+      "label": "A: deliver w2",
+      "from": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+      "to": "0x4CE863b29b5ff467BE3A2008774c275d711A5604",
+      "data": "0x0fa566fa5741a52c39c84838f4a4a1d8a9c5756d139233526b6fdd98587b80b0dba09db3",
+      "nonce": 23,
+      "gasLimit": "6216988",
+      "raw": "0x02f89183aa36a71783989680841dcd6500835edd1c944ce863b29b5ff467be3a2008774c275d711a560480a40fa566fa5741a52c39c84838f4a4a1d8a9c5756d139233526b6fdd98587b80b0dba09db3c080a08f8809eec0c258d04d0250c15315e2af5bab5b69c94c21636b130d0849c99445a00718e3d9a334564d6a89dc5bb28724d5a2ec937efeba8259f45a98dce9cbcaf1",
+      "hash": "0x13fced0bf651aeae10270b5ce057a3c017beebf3be176484697287d69dec0f88",
+      "predictedAddress": null
+    },
+    {
+      "index": 31,
+      "label": "A: deliver c1",
+      "from": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+      "to": "0x4CE863b29b5ff467BE3A2008774c275d711A5604",
+      "data": "0x0fa566faff38533ea8defe9080412651cb4cf539df3280dbd89f0cac79298e0f12afaaa6",
+      "nonce": 24,
+      "gasLimit": "5395876",
+      "raw": "0x02f89183aa36a71883989680841dcd6500835255a4944ce863b29b5ff467be3a2008774c275d711a560480a40fa566faff38533ea8defe9080412651cb4cf539df3280dbd89f0cac79298e0f12afaaa6c001a0ba3c49e1d5edce757b724079585b41ba4f07fd461aab8ba49fe5e01ce99988caa03805b50ccd4ac44a5daa1e8d90aaebeb068d616d2414dc6e164f8b7990845f5b",
+      "hash": "0x17de9f7c28075a8111fc4661487e946987c56f34a14e9696a6f6c6f3ff7835ef",
+      "predictedAddress": null
+    }
+  ],
+  "reads": [
+    {
+      "index": 32,
+      "label": "A: coverage before reviewer",
+      "to": "0x4CE863b29b5ff467BE3A2008774c275d711A5604",
+      "data": "0x3a94ff9dccbf89fa0c5862d1cc1e49bc7d04b9dbb2237dcfbe4b89b455051398102b039d"
+    },
+    {
+      "index": 33,
+      "label": "A: rosterMet before reviewer",
+      "to": "0x2C1065a0a892619c1c4288abaf319326C303a1bc",
+      "data": "0x4b7647936b56ca6c81aec3a986fd0d60624c2b9e7dddf331c65e3cde7159ad66afe74875"
+    }
+  ]
+}
