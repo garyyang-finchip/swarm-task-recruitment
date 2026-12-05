@@ -3,16 +3,16 @@ pragma solidity ^0.8.24;
 
 import "forge-std/Test.sol";
 
-import {STRTypes as T} from "../assets/erc-9999/contracts/STRTypes.sol";
-import "../assets/erc-9999/contracts/STRErrors.sol";
-import {RecruitmentRegistry} from "../assets/erc-9999/contracts/RecruitmentRegistry.sol";
-import {IRecruitmentRegistry} from "../assets/erc-9999/contracts/interfaces/IRecruitmentRegistry.sol";
-import {SwarmPlacementAdapter} from "../assets/erc-9999/contracts/adapters/SwarmPlacementAdapter.sol";
-import {TaskTenderSource} from "../assets/erc-9999/contracts/adapters/TaskTenderSource.sol";
-import {AscendingBidSelection} from "../assets/erc-9999/contracts/modules/AscendingBidSelection.sol";
-import {ListScreen} from "../assets/erc-9999/contracts/modules/ListScreen.sol";
-import {NativeBondModule} from "../assets/erc-9999/contracts/modules/NativeBondModule.sol";
-import {ISwarmKernel as K} from "../assets/erc-9999/contracts/vendored/ISwarmKernel.sol";
+import {STRTypes as T} from "../assets/erc-8536/contracts/STRTypes.sol";
+import "../assets/erc-8536/contracts/STRErrors.sol";
+import {RecruitmentRegistry} from "../assets/erc-8536/contracts/RecruitmentRegistry.sol";
+import {IRecruitmentRegistry} from "../assets/erc-8536/contracts/interfaces/IRecruitmentRegistry.sol";
+import {SwarmPlacementAdapter} from "../assets/erc-8536/contracts/adapters/SwarmPlacementAdapter.sol";
+import {TaskTenderSource} from "../assets/erc-8536/contracts/adapters/TaskTenderSource.sol";
+import {AscendingBidSelection} from "../assets/erc-8536/contracts/modules/AscendingBidSelection.sol";
+import {ListScreen} from "../assets/erc-8536/contracts/modules/ListScreen.sol";
+import {NativeBondModule} from "../assets/erc-8536/contracts/modules/NativeBondModule.sol";
+import {ISwarmKernel as K} from "../assets/erc-8536/contracts/vendored/ISwarmKernel.sol";
 
 import {SAITypes as SAI} from "./fixtures/swarm-ai/SAITypes.sol";
 import {SwarmRegistry} from "./fixtures/swarm-ai/SwarmRegistry.sol";

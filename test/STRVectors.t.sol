@@ -2,14 +2,14 @@
 pragma solidity ^0.8.24;
 
 import "forge-std/Test.sol";
-import {STRTypes as T} from "../assets/erc-9999/contracts/STRTypes.sol";
-import {RecruitmentRegistry} from "../assets/erc-9999/contracts/RecruitmentRegistry.sol";
+import {STRTypes as T} from "../assets/erc-8536/contracts/STRTypes.sol";
+import {RecruitmentRegistry} from "../assets/erc-8536/contracts/RecruitmentRegistry.sol";
 
 /// Cross-implementation vectors (tools/vectors.js, ethers): the EIP-712 assent digest and the
-/// sorted-pair action root, read from assets/erc-9999/vectors.
+/// sorted-pair action root, read from assets/erc-8536/vectors.
 contract STRVectors is Test {
     function test_assentDigestMatchesEthers() public {
-        string memory j = vm.readFile("assets/erc-9999/vectors/assent-digest.json");
+        string memory j = vm.readFile("assets/erc-8536/vectors/assent-digest.json");
         address registryAt = vm.parseJsonAddress(j, ".domain.verifyingContract");
         uint256 chainId = vm.parseJsonUint(j, ".domain.chainId");
         vm.chainId(chainId);
@@ -34,7 +34,7 @@ contract STRVectors is Test {
     }
 
     function test_actionRootMatchesEthers() public view {
-        string memory j = vm.readFile("assets/erc-9999/vectors/action-root.json");
+        string memory j = vm.readFile("assets/erc-8536/vectors/action-root.json");
         bytes32[] memory refs = vm.parseJsonBytes32Array(j, ".actionRefs");
         bytes32[] memory leaves = vm.parseJsonBytes32Array(j, ".leaves");
         for (uint256 i = 0; i < refs.length; i++) assertEq(keccak256(abi.encodePacked(refs[i])), leaves[i]);

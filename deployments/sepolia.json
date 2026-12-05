@@ -14,7 +14,7 @@
       "bytecodeHash": "ipfs"
     }
   },
-  "source": "assets/erc-9999/contracts (revision 1)",
+  "source": "assets/erc-8536/contracts (revision 1; compiled before the number assignment from the same files at assets/erc-9999/contracts)",
   "contracts": {
     "PlacementLib": {
       "address": "0x7642171231d4107390b18932aa3B670ECCe83045",

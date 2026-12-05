@@ -97,7 +97,7 @@
     }
   },
   "x-recruitment": {
-    "standard": "ERC-9999 (Swarm Task Recruitment), revision 1",
+    "standard": "ERC-8536 (Swarm Task Recruitment), revision 1",
     "registry": "0x4CE863b29b5ff467BE3A2008774c275d711A5604",
     "sink": "0xfbb7637E23e7570B68049FF23cb82DB555890B56",
     "obligationSource": "0x010D549A95e49Ad9F86FDa44C20b8A1704498536",

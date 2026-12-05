@@ -2,9 +2,9 @@
 pragma solidity ^0.8.24;
 
 import "forge-std/Test.sol";
-import {IRecruitmentRegistry} from "../assets/erc-9999/contracts/interfaces/IRecruitmentRegistry.sol";
-import {IPlacementSink} from "../assets/erc-9999/contracts/interfaces/IPlacementSink.sol";
-import {IObligationSource, IScreeningModule, ISelectionModule, IBondModule} from "../assets/erc-9999/contracts/interfaces/IModules.sol";
+import {IRecruitmentRegistry} from "../assets/erc-8536/contracts/interfaces/IRecruitmentRegistry.sol";
+import {IPlacementSink} from "../assets/erc-8536/contracts/interfaces/IPlacementSink.sol";
+import {IObligationSource, IScreeningModule, ISelectionModule, IBondModule} from "../assets/erc-8536/contracts/interfaces/IModules.sol";
 
 /// Interface identifiers as the ERC text states them (ERC-165, Section 13).
 contract STRIds is Test {

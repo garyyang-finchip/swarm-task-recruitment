@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build and lint the ethereum/ERCs submission package for the Swarm Task Recruitment proposal.
 
-Source of truth: ERCS/erc-9999.md and assets/erc-9999/{contracts,schemas,examples,vectors}. The package
+Source of truth: ERCS/erc-8536.md and assets/erc-8536/{contracts,schemas,examples,vectors}. The package
 mirrors the ERCs repository layout:
 
     <out>/ERCS/erc-<N>.md
@@ -22,9 +22,9 @@ run eipw-lint-js 0.11.0 with the ERCs repository's config/eipw.toml over the pro
 import argparse, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC_MD = os.path.join(ROOT, "ERCS", "erc-9999.md")
-SRC_ASSETS = os.path.join(ROOT, "assets", "erc-9999")
-NUMBER = "9999"        # placeholder until an editor assigns a number (then --number N)
+SRC_MD = os.path.join(ROOT, "ERCS", "erc-8536.md")
+SRC_ASSETS = os.path.join(ROOT, "assets", "erc-8536")
+NUMBER = "8536"        # assigned by the editors in ethereum/ERCs#2305 (2026-12-05)
 ASSET_SUBDIRS = ("contracts", "schemas", "examples", "vectors")
 
 # Companion drafts not merged into ethereum/ERCs: a literal "ERC-N" would need a link to a file that does

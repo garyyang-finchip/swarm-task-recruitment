@@ -1,8 +1,8 @@
-# Swarm Task Recruitment (STR)
+# ERC-8536: Swarm Task Recruitment (STR)
 
 > Calls, rounds, assents, selections and placement receipts that bind a task version to the seats of a swarm — the recruitment layer between a task standard (ERC-8414) and a swarm standard (ERC-8447).
 
-**Status:** reference v0.1.0 (2026-12-05), revision 1 of the draft. Filed to ethereum/ERCs under the placeholder number 9999 from branch `add-erc-swarm-task-recruitment` (the pull request and the assigned number are recorded here once known); discussion at Ethereum Magicians topic 30609 (`[Draft ERC] Swarm Task Recruitment`). Deployed on Sepolia on 2026-12-04 with all four end-to-end cases executed against the **live** ERC-8447 swarm registry (`0x2C1065a0a892619c1c4288abaf319326C303a1bc`), the live ERC-8436 registry and the live ERC-8414 task token (`docs/sepolia-evidence.md`; recruitment registry `0x4CE863b29b5ff467BE3A2008774c275d711A5604`). The package: the full ERC text, the reference registry and its library, the swarm-registry sink adapter, the task-tender source, three module examples, five schemas, deterministic vectors and a Foundry suite of 31 tests run against the vendored ERC-8447, ERC-8414 and ERC-8436 reference contracts.
+**Status:** reference v0.1.0 (2026-12-05), revision 1 of the draft. Filed as ethereum/ERCs#2305 from branch `add-erc-swarm-task-recruitment`; number **ERC-8536** assigned by the editors on 2026-12-05. Discussion: Ethereum Magicians topic 30609 (`ERC-8536: Swarm Task Recruitment`). Deployed on Sepolia on 2026-12-04 with all four end-to-end cases executed against the **live** ERC-8447 swarm registry (`0x2C1065a0a892619c1c4288abaf319326C303a1bc`), the live ERC-8436 registry and the live ERC-8414 task token (`docs/sepolia-evidence.md`; recruitment registry `0x4CE863b29b5ff467BE3A2008774c275d711A5604`). The package: the full ERC text, the reference registry and its library, the swarm-registry sink adapter, the task-tender source, three module examples, five schemas, deterministic vectors and a Foundry suite of 31 tests run against the vendored ERC-8447, ERC-8414 and ERC-8436 reference contracts.
 
 ## What it is
 
@@ -21,12 +21,12 @@ One verifiable record per seat — the **placement receipt** — and the minimum
 ## Repository
 
 ```
-ERCS/erc-9999.md                  the proposal (placeholder number; eipw 0 structural findings under the ERCs config)
-assets/erc-9999/contracts/         STRTypes, STRErrors, RecruitmentRegistry + libraries/ (PlacementLib, STRStore, SignatureChecker),
+ERCS/erc-8536.md                  the proposal (eipw 0 structural findings under the ERCs config)
+assets/erc-8536/contracts/         STRTypes, STRErrors, RecruitmentRegistry + libraries/ (PlacementLib, STRStore, SignatureChecker),
                                   interfaces/ (IRecruitmentRegistry, IPlacementSink, IModules), adapters/ (SwarmPlacementAdapter,
                                   TaskTenderSource), modules/ (AscendingBidSelection, ListScreen, NativeBondModule), vendored/ (kernel subsets)
-assets/erc-9999/schemas/           call-document, round-terms, application, placement-receipt, task-manifest-recruitment (x-recruitment)
-assets/erc-9999/vectors/           interface-ids, assent-digest, action-root (tools/vectors.js, ethers v6)
+assets/erc-8536/schemas/           call-document, round-terms, application, placement-receipt, task-manifest-recruitment (x-recruitment)
+assets/erc-8536/vectors/           interface-ids, assent-digest, action-root (tools/vectors.js, ethers v6)
 test/                             Foundry suite (31 tests); test/fixtures/ vendors the ERC-8447 registry, the ERC-8414 kernel and the ERC-8436 registries
 tools/vectors.js                  regenerates the vectors with an independent ABI coder
 tools/sepolia/                    run.js (deployment and evidence run, direct or relayed), rehearse.sh, evidence.js, packs.js
@@ -40,12 +40,12 @@ docs/                             design memo, Magicians post draft, Sepolia evi
 ```bash
 forge build --sizes                             # solc 0.8.24, via-IR, optimizer runs = 1; lib/forge-std is vendored
 forge test                                      # 31 tests
-npm install && node tools/vectors.js            # regenerate assets/erc-9999/vectors (ethers 6.13.4)
+npm install && node tools/vectors.js            # regenerate assets/erc-8536/vectors (ethers 6.13.4)
 python3 scripts/make-filing-package.py --allow-tbd   # dry run of the filing package and lints
 tools/sepolia/rehearse.sh                       # the full evidence run on a local anvil chain
 ```
 
-Runtime sizes under the pinned toolchain: `RecruitmentRegistry` 21,861 B; `PlacementLib` 8,545 B; `SwarmPlacementAdapter` 6,180 B; `TaskTenderSource` 1,011 B; `AscendingBidSelection` 1,503 B. The registry delegates selection and delivery to the external library; Foundry links it at deployment.
+Runtime sizes under the pinned toolchain: `RecruitmentRegistry` 21,861 B; `PlacementLib` 8,545 B; `SwarmPlacementAdapter` 6,003 B; `TaskTenderSource` 1,011 B; `AscendingBidSelection` 1,503 B. The registry delegates selection and delivery to the external library; Foundry links it at deployment.
 
 ERC-165 identifiers: `IRecruitmentRegistry` `0x79300075`, `IPlacementSink` `0x6840a6e6`, `IObligationSource` `0xd2c2a149`, `IScreeningModule` `0x02a549eb`, `ISelectionModule` `0x3372a1f4`, `IBondModule` `0xfd390f1e`.
 

@@ -1,5 +1,7 @@
 # Filing steps — ethereum/ERCs pull request and Magicians thread
 
+Status: filed as ethereum/ERCs#2305 (2026-12-05), number ERC-8536 assigned the same day; the steps below are kept as the record of how the filing was done, with the placeholder `9999` used before the assignment.
+
 The order that worked for the earlier proposals in this line (ERC-8447, ERC-8471, ERC-8506 and the others): repository first, Magicians thread second, pull request third, then the `discussions-to` fix-up inside the pull request.
 
 ## 1. Public repository

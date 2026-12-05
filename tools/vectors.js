@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Generates the test vectors under assets/erc-9999/vectors from an independent (ethers) implementation
+// Generates the test vectors under assets/erc-8536/vectors from an independent (ethers) implementation
 // of the hashing rules, so that the Solidity side can be checked against them (test/STRVectors.t.sol).
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const { ethers } = require("ethers");
 
-const OUT = path.join(__dirname, "..", "assets", "erc-9999", "vectors");
+const OUT = path.join(__dirname, "..", "assets", "erc-8536", "vectors");
 fs.mkdirSync(OUT, { recursive: true });
 
 // ---------------------------------------------------------------- interface ids

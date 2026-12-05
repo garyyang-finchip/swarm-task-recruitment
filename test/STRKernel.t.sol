@@ -278,7 +278,7 @@ contract STRKernel is STRBase {
     }
 }
 
-import {IPlacementSink} from "../assets/erc-9999/contracts/interfaces/IPlacementSink.sol";
+import {IPlacementSink} from "../assets/erc-8536/contracts/interfaces/IPlacementSink.sol";
 
 library IPlacementSinkPlacing {
     function make(bytes32 callId, bytes32 placementId, bytes32 swarmId, address account, bytes32 roleId)

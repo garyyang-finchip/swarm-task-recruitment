@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Writes the swarm packs that the Case A and Case C charter URIs of the Sepolia run point to:
 //   node tools/sepolia/packs.js --state deployments/sepolia/state.json --keys deployments/sepolia/keys.json --env deployments/sepolia/env.json
-// The packs follow the ERC-8447 swarm-pack shape and carry the ERC-9999 recruitment extension (x-recruitment).
+// The packs follow the ERC-8447 swarm-pack shape and carry the ERC-8536 recruitment extension (x-recruitment).
 // The charter hashes of the evidence run are labels hashed with keccak256 (see tools/sepolia/run.js), recorded here verbatim.
 "use strict";
 const fs = require("fs");
@@ -26,7 +26,7 @@ const obligation = { chainId: CHAIN, target: st.TaskToken, id: String(st.tokenId
 
 const recruitment = (o) => ({
   "x-recruitment": {
-    standard: "ERC-9999 (Swarm Task Recruitment), revision 1",
+    standard: "ERC-8536 (Swarm Task Recruitment), revision 1",
     registry: st.RecruitmentRegistry,
     sink: st.SwarmPlacementAdapter,
     obligationSource: st.TaskTenderSource,

@@ -1,6 +1,6 @@
-# Design memo — Swarm Task Recruitment (revision 1)
+# Design memo — ERC-8536 Swarm Task Recruitment (revision 1)
 
-A record of the decisions behind the first package, in the order they were settled. The proposal text (`ERCS/erc-9999.md`) states the rules; this memo states why each rule took the form it did and what was rejected. Section numbers refer to the proposal.
+A record of the decisions behind the first package, in the order they were settled. The proposal text (`ERCS/erc-8536.md`) states the rules; this memo states why each rule took the form it did and what was rejected. Section numbers refer to the proposal.
 
 ## 1. The product is a receipt, not a market
 

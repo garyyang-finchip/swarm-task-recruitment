@@ -1,8 +1,8 @@
 # Ethereum Magicians post — draft
 
-Category: ERCs. Title: **[Draft ERC] Swarm Task Recruitment — calls, rounds, assents and placement receipts that bind a task version to the seats of a swarm**
+Category: ERCs. Title at posting: **[Draft ERC] Swarm Task Recruitment — calls, rounds, assents and placement receipts that bind a task version to the seats of a swarm**; retitled **ERC-8536: Swarm Task Recruitment** after the number assignment.
 
-Posted 2026-12-05 as Ethereum Magicians topic 30609 (`https://ethereum-magicians.org/t/draft-erc-swarm-task-recruitment-calls-rounds-assents-and-placement-receipts-that-bind-a-task-version-to-the-seats-of-a-swarm/30609`), which is the ERC's `discussions-to`. The ethereum/ERCs pull request is linked from the first post once it is open.
+Posted 2026-12-05 as Ethereum Magicians topic 30609 (`https://ethereum-magicians.org/t/erc-8536-swarm-task-recruitment/30609`), which is the ERC's `discussions-to`. The text below is the first post as it stands, with the pull request link and the draft-text link to the renamed file.
 
 ---
 
@@ -12,9 +12,9 @@ A task-tender standard says what is demanded, how it is judged and how it pays. 
 
 This proposal fixes the minimum that makes one fact verifiable for any seat: *for which task version, under whose mandate, which account accepted which terms, who selected it under which rule, where the seat is, and which actions the standing terms still cover after the task, the roster or the terms have changed.* That fact is the **placement receipt**; the records around it — mandate, call, round, assent, selection, delivery — exist to make it checkable. Screening, ranking, bonds and the content of a response duty vary by task and are modules and documents committed by hash.
 
-Draft text: https://github.com/garyyang-finchip/swarm-task-recruitment/blob/main/ERCS/erc-9999.md
+Draft text: https://github.com/garyyang-finchip/swarm-task-recruitment/blob/main/ERCS/erc-8536.md
 Reference implementation, schemas, vectors, tests and the Sepolia record: https://github.com/garyyang-finchip/swarm-task-recruitment
-ethereum/ERCs pull request: to be added after filing.
+ethereum/ERCs pull request: https://github.com/ethereum/ERCs/pull/2305
 
 ## What the ERC fixes
 
