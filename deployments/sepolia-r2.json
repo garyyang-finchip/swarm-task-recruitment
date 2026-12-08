@@ -1,0 +1,1563 @@
+{
+  "chainId": 11155111,
+  "network": "Sepolia",
+  "deployer": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+  "compiler": {
+    "solc": "0.8.24+commit.e11b9ed9",
+    "optimizer": {
+      "enabled": true,
+      "runs": 1
+    },
+    "viaIR": true,
+    "evmVersion": "cancun",
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    }
+  },
+  "source": "assets/erc-8536/contracts (revision 2)",
+  "contracts": {
+    "PlacementLib": {
+      "address": "0xDb7cf7d72dBAAf37051bd0Bd77f3c0429101ddDa",
+      "tx": "0xca1f26fdf031dc74c0b22a77ac4119bab9a45c6c71b9fd4c0a97d07aa6f079d5",
+      "block": 12295104,
+      "gasUsed": "13422055"
+    },
+    "RecruitmentRegistry": {
+      "address": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "tx": "0xe1d507d1e288207e3d8ebb5437187b20e00044fe205108f51bd79ab0d8b98d98",
+      "block": 12295105,
+      "gasUsed": "34155640"
+    },
+    "SwarmPlacementAdapter": {
+      "address": "0x73ba056ED973FE086380b45ce6CdbA8f3Cc65aD0",
+      "tx": "0x3d871a38bde7249e402375cbb7a00ecc0a6359ebbd6b1a2771ce2ecd9cfabb1f",
+      "block": 12295106,
+      "gasUsed": "9491057"
+    },
+    "TaskTenderSource": {
+      "address": "0x0468884F369cD2392ee924af569e383907DcA2E3",
+      "tx": "0xe0106f792b35191c3092a17947c9b986cfc73b48ad92824302ce93929623642e",
+      "block": 12295107,
+      "gasUsed": "1771187"
+    },
+    "AscendingBidSelection": {
+      "address": "0x3b206701014A942248C7FB698FdA698F9fcb0E8e",
+      "tx": "0x5c70e2bfbe8bc623e8fb01434f1990598113415ccb95be2b69e6c797939c83b7",
+      "block": 12295109,
+      "gasUsed": "2533536"
+    },
+    "SwarmDecisionAdapter (council, 2 of 3)": {
+      "address": "0x5235E5105689C754A24255eE239cca6dAB3dab2b",
+      "tx": "0x3c5900ba5ae22901df8ef5be6b172dc5f451a2835ba0a8645ed9056898863a0e",
+      "block": 12295110,
+      "gasUsed": "19268085"
+    },
+    "NativeBondModule": {
+      "address": "0x3C30c87D03487241CcC12384Af5f4E471fFa1477",
+      "tx": "0xff1699176b72840412c93f3979085541a024610168e6a2a3353e89afded49080",
+      "block": 12295331,
+      "gasUsed": "4804042"
+    }
+  },
+  "dependencies": {
+    "SwarmRegistry": "0x2C1065a0a892619c1c4288abaf319326C303a1bc",
+    "ACDFRegistry": "0x3bE57E74f2E7c280073b6B16A1Db3F562758dB01",
+    "TaskToken": "0xA62059A498E40C4Ae4aF926E2B00C1Ff122bDdb7",
+    "ERC-8447 record": "garyyang-finchip/swarm-ai-framework deployments/sepolia.json"
+  },
+  "accounts": {
+    "deployer": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+    "coord": "0x9775b9739302A7591bfa57DBC047706624afc780",
+    "rival": "0xf9eC1152c500B890e295721E43EF8e3D96E6548D",
+    "w1": "0xdC9b65672d5d0F3c417084b60b260c6856fa4E80",
+    "w2": "0x7a475a6c0f6C55951E0Ce65d9f60AD8824a8B323",
+    "w3": "0xD9431DFC3B3f023d73b677E73e7250256932ADDf",
+    "c1": "0xe5646f14eaF33Bd36407032b0030da8115445b58",
+    "c2": "0x0f8a68452EFA0397700bffC437873f16aC903812",
+    "c3": "0xa9bC51190CB9BfE2C7Ff107463CD12BB4172b8D9",
+    "rv": "0x78896013c2a55B8E00d2b482749Be51Ef7850a82",
+    "rv2": "0x11a2194EA8219C666602599F57Fb28ACd33130b2",
+    "b1": "0x52CAB65c752fc849060493D0Ae7c1315eaCC9f47"
+  },
+  "task": {
+    "tokenId": "55",
+    "taskHash": "0x7f88af9c5949dac2096630a39e7b04d1bd6f285ac1ee2041f0cdde82cc06685e"
+  },
+  "caseA": {
+    "swarmId": "0x27b5cae0144e405772191956dfabbd4f3ddbe1686181f66210caaaaf6265e385",
+    "callId": "0x901c00b4addff6563209fb685b189f9352b5019672f08620ed9ee6542024f02e",
+    "rounds": {
+      "1": "0x616c9f35af4eb30e5419fe89a6a4e23b0b28a62039268f6bfb16905ec0a8574b",
+      "2": "0x2c73f068a0f797c2f6794b42fd5b96bf15760557f60b95fd28bfb4a055126b3e",
+      "3": "0x7736edd35e4acee3b657e0538e1eddd5945906e170d1dd07447ca2eb8ce3d4f3",
+      "4": "0xf2a5c40e443500d1bc85ce2263f4aadf1166daabc511d59e8db30aba40d94071"
+    },
+    "poolRoot": "0xeb3ad4d849242e8c22a18ed9c524556f89de8c53766869a85a8baf0aecc736cb",
+    "placements": {
+      "w1": "0x528fed392b59abd7664cc846dff1b13444bc93de14338b507f7500f3094f2c29",
+      "w2": "0x427b13088808c009c0fd4079154d84589c5e10fc025cc5befb8dcea944c0ca2a",
+      "w3": "0x2fe02b82aa6994374feaa1103f42262bcb48cc299d474f8734f33e5dac792e7b",
+      "c1": "0xee4cf65f4362ce888082397937f7735b8974c1fe412cb01e49f0bed1578a6c7c",
+      "rv": "0xcf0ef916c94239185952d497e1b92703edbc7a4d2c6e3c57d2cb09e9e3ec3dce",
+      "rv2": "0xbaa3493063faa90c6167edde2769212852b31df649393e9017ea6aca693621ae",
+      "w3 (round 3)": "0xff09794eda33f96de442a4bfcdbd2502c54d2bff92156169c20fda1de1d0ee2b",
+      "c1 (round 4, INCUMBENT)": "0xbaf3f750da9be17205842c785822c379c376844d6711584d10163003808b4320"
+    },
+    "secondCall": "0x6b39f577e50ff4972362149f6a83e6508339964b90c82fcd4297dec00bd0d3e1",
+    "pack": "deployments/sepolia-r2/case-a/swarm-pack.json"
+  },
+  "caseC": {
+    "swarmId": "0x6b37bcba5d2ab06a7803a1270de4b470db0e923bb1b24c19edbb3a1a26700f01",
+    "callId": "0x814625181f099e98b6eee69cd3b8128463e52f862e5ca0542bb639b3275a11ed",
+    "round": "0xeb862c924686c3a244eeafccf2aa77df27ee616284dacbe8726d96a581d6b292",
+    "placements": {
+      "c1": "0x2f7b1db3ff9777aa619a765744225a66b6167e74d77cd12197d3466527fa1be4",
+      "c2": "0x57acdc49df7c23c8ea843e1757d3a17c8978565ea55be649ce4de847d8be1b74",
+      "c3": "0x65d07676a9a9670c7502536399bb642e7405759fd854ef3be52824988c22c7dd",
+      "Q": "0x19394320e8ee621191ae439eec2b0982bc20a24c89171cd6375b765e4b2067aa",
+      "R": "0x5395b4d249f8760a369489b8f08050784958302950f8cf347057d2e871fcad0e"
+    },
+    "amendmentIssue": "0xa150407e0f38f92436823fee833d6bb0c94c1a2c6f70b0792c8aea6a7ac7051f",
+    "pack": "deployments/sepolia-r2/case-c/swarm-pack.json",
+    "packV2": "deployments/sepolia-r2/case-c/swarm-pack-v2.json"
+  },
+  "revision2": {
+    "bondModule": "0x3C30c87D03487241CcC12384Af5f4E471fFa1477",
+    "round": "0xd3c4f741aad86dad74261cc8849954f8232a1e37d6d78f38386e80dbc2a33986",
+    "placement": "0x4329c6eb1b4c6dcce36b478fe772373c244c32b2ce7054124a03ca74cb27b3bd",
+    "bond": "0.001 ETH"
+  },
+  "reads": {
+    "A: coverage before reviewer": {
+      "met": false,
+      "missing": [
+        "0x4d6df248c346f8e44caed1ae0425fc572afe51cc97c22054d85a5a492e3be35b"
+      ]
+    },
+    "A: rosterMet before reviewer": false,
+    "A: coverage after reviewer": {
+      "met": true,
+      "missing": []
+    },
+    "A: rosterMet after reviewer": true,
+    "A: swarm state": {
+      "state": 2,
+      "phase": 0,
+      "commitmentVersion": 1
+    },
+    "A: authorizedFor(w2, data:read-raw)": {
+      "authorized": true,
+      "termsVersion": 1,
+      "charterCurrent": true
+    },
+    "A: authorizedFor(w2, publish:signoff)": {
+      "authorized": false,
+      "termsVersion": 1,
+      "charterCurrent": true
+    },
+    "A: round 1": {
+      "state": 4,
+      "outcome": 1,
+      "delivered": 3,
+      "assents": 5
+    },
+    "A-neg: w1 member status (CANDIDATE, not ACTIVE)": {
+      "status": 1,
+      "exitReason": 0
+    },
+    "A-neg: w1 placement (no delivery)": {
+      "state": 2,
+      "selection": 4,
+      "deliveredAt": 0
+    },
+    "B: lapseStanding rv (cure window running)": false,
+    "B: lapseStanding rv (standing)": true,
+    "B3a: rv member status (EXITED, REPLACED)": {
+      "status": 4,
+      "exitReason": 5
+    },
+    "B3a: rv2 member status (ACTIVE)": {
+      "status": 2,
+      "exitReason": 0
+    },
+    "B3a: rv2 receipt": {
+      "kind": 1,
+      "method": 2,
+      "seatEpoch": "0",
+      "previous": "0xcf0ef916c94239185952d497e1b92703edbc7a4d2c6e3c57d2cb09e9e3ec3dce"
+    },
+    "B3a: authorizedFor(rv, review) now false": {
+      "authorized": false,
+      "termsVersion": 1,
+      "charterCurrent": false
+    },
+    "B3b: coverage after w2 left": {
+      "met": false,
+      "missing": [
+        "0x0e3a19745aa9b7079f93a3673c0bba2e976f355a1a9469cbe536fcb9df620fc1"
+      ]
+    },
+    "B3c: coverage restored": {
+      "met": true,
+      "missing": []
+    },
+    "B3c: w3 receipt": {
+      "kind": 1,
+      "method": 1,
+      "seatEpoch": "0"
+    },
+    "D: worker seats before": {
+      "active": 2,
+      "suspended": 0
+    },
+    "D: worker seats after (unchanged)": {
+      "active": 2,
+      "suspended": 0
+    },
+    "D: c1 receipt": {
+      "kind": 2,
+      "method": 3,
+      "seatEpoch": "0"
+    },
+    "D: authorizedFor(c1 new receipt, data:read-raw)": {
+      "authorized": true,
+      "termsVersion": 1,
+      "charterCurrent": true
+    },
+    "C: coverage": {
+      "met": true,
+      "missing": []
+    },
+    "C1: decision result": {
+      "state": 4,
+      "outcomeType": 1,
+      "outcomeYes": true,
+      "effectClass": 1,
+      "consumer": "0x5235E5105689C754A24255eE239cca6dAB3dab2b"
+    },
+    "C1: swarm C after amendment": {
+      "state": 2,
+      "charterHash": "0xc3149cf8dafebe94c502b9d59902a0e97edaa7b04b8c6787b940973235ac1869",
+      "charterVersion": 2,
+      "commitmentVersion": 2,
+      "exitWindowUntil": 1796904540
+    },
+    "C2: R member status (still ACTIVE)": {
+      "status": 2,
+      "exitReason": 0
+    },
+    "C2: R accepted commitment version (old)": {
+      "charterHash": "0xc2c68488218e297a39e2a82be2b25feec711eab5867d1b94de5212c8bbf4b291",
+      "charterVersion": 1,
+      "commitmentVersion": 1
+    },
+    "C3: authorizedFor(R, publish:signoff) false": {
+      "authorized": false,
+      "termsVersion": 1,
+      "charterCurrent": false
+    },
+    "C3: authorizedFor(R, review:internal) true, charter not current": {
+      "authorized": true,
+      "termsVersion": 1,
+      "charterCurrent": false
+    },
+    "C4: authorizedFor(Q, publish:signoff) true, v2, charter current": {
+      "authorized": true,
+      "termsVersion": 2,
+      "charterCurrent": true
+    },
+    "C4: authorizedFor(R, publish:signoff) still false": {
+      "authorized": false,
+      "termsVersion": 1,
+      "charterCurrent": false
+    },
+    "C: round 1": {
+      "state": 4,
+      "outcome": 1,
+      "delivered": 5
+    },
+    "R2: deposit record of b1's placement (empty)": "0x0000000000000000000000000000000000000000",
+    "R2: deposit record of the rival's own placement": "0xf9eC1152c500B890e295721E43EF8e3D96E6548D",
+    "R2: deposit record of the rival's placement after reclaim (cleared)": "0x0000000000000000000000000000000000000000",
+    "R2: b1 assent nonce after the refused relay (unchanged)": 0,
+    "R2: b1 assent nonce after the genuine relay": 1,
+    "R2: bond locked for b1": "1000000000000000",
+    "R2: b1 member status (ACTIVE)": {
+      "status": 2,
+      "exitReason": 0
+    },
+    "R2: b1 receipt": {
+      "state": 3,
+      "kind": 1,
+      "method": 1,
+      "seatEpoch": "0"
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "label": "fund coord",
+      "from": "deployer",
+      "tx": "0xc0bb2f7ace50325d2ebcb2aac65088cd28a5d7d59d2b7018ee6bafe30646bed9",
+      "block": 12295098,
+      "gasUsed": "21000",
+      "rehearsalGas": "21000"
+    },
+    {
+      "index": 1,
+      "label": "fund rival",
+      "from": "deployer",
+      "tx": "0x786e3dcf2d0ac2b6276f6c13d7357ac70bc80f87d29d9abe72f6885858c4d867",
+      "block": 12295099,
+      "gasUsed": "21000",
+      "rehearsalGas": "21000"
+    },
+    {
+      "index": 2,
+      "label": "fund w1",
+      "from": "deployer",
+      "tx": "0x9301005bd6d4a4b61efeddff7347a9a8f4fc452245bd83aac0ed7ce81f9f5336",
+      "block": 12295100,
+      "gasUsed": "21000",
+      "rehearsalGas": "21000"
+    },
+    {
+      "index": 3,
+      "label": "fund w2",
+      "from": "deployer",
+      "tx": "0x5d7a715d79f784e4acacbae485134ae449843226f6787962e6aac5d89f966e4a",
+      "block": 12295101,
+      "gasUsed": "21000",
+      "rehearsalGas": "21000"
+    },
+    {
+      "index": 4,
+      "label": "fund c1",
+      "from": "deployer",
+      "tx": "0xee825e8fa91f729ea35697219986f5f6eaa357a7422421cde558396e2fad3c49",
+      "block": 12295102,
+      "gasUsed": "21000",
+      "rehearsalGas": "21000"
+    },
+    {
+      "index": 5,
+      "label": "fund c2",
+      "from": "deployer",
+      "tx": "0x35d16c81fd58718d76b7d1c5475121cc3ceca793f04eb51f2d09c6a9ed585d2d",
+      "block": 12295103,
+      "gasUsed": "21000",
+      "rehearsalGas": "21000"
+    },
+    {
+      "index": 6,
+      "label": "PlacementLib",
+      "from": "deployer",
+      "tx": "0xca1f26fdf031dc74c0b22a77ac4119bab9a45c6c71b9fd4c0a97d07aa6f079d5",
+      "block": 12295104,
+      "gasUsed": "13422055",
+      "contractAddress": "0xDb7cf7d72dBAAf37051bd0Bd77f3c0429101ddDa",
+      "rehearsalGas": "1900997"
+    },
+    {
+      "index": 7,
+      "label": "RecruitmentRegistry",
+      "from": "deployer",
+      "tx": "0xe1d507d1e288207e3d8ebb5437187b20e00044fe205108f51bd79ab0d8b98d98",
+      "block": 12295105,
+      "gasUsed": "34155640",
+      "contractAddress": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "rehearsalGas": "4800764"
+    },
+    {
+      "index": 8,
+      "label": "SwarmPlacementAdapter",
+      "from": "deployer",
+      "tx": "0x3d871a38bde7249e402375cbb7a00ecc0a6359ebbd6b1a2771ce2ecd9cfabb1f",
+      "block": 12295106,
+      "gasUsed": "9491057",
+      "contractAddress": "0x73ba056ED973FE086380b45ce6CdbA8f3Cc65aD0",
+      "rehearsalGas": "1351339"
+    },
+    {
+      "index": 9,
+      "label": "TaskTenderSource",
+      "from": "deployer",
+      "tx": "0xe0106f792b35191c3092a17947c9b986cfc73b48ad92824302ce93929623642e",
+      "block": 12295107,
+      "gasUsed": "1771187",
+      "contractAddress": "0x0468884F369cD2392ee924af569e383907DcA2E3",
+      "rehearsalGas": "271765"
+    },
+    {
+      "index": 10,
+      "label": "AscendingBidSelection",
+      "from": "deployer",
+      "tx": "0x5c70e2bfbe8bc623e8fb01434f1990598113415ccb95be2b69e6c797939c83b7",
+      "block": 12295109,
+      "gasUsed": "2533536",
+      "contractAddress": "0x3b206701014A942248C7FB698FdA698F9fcb0E8e",
+      "rehearsalGas": "379664"
+    },
+    {
+      "index": 11,
+      "label": "SwarmDecisionAdapter",
+      "from": "deployer",
+      "tx": "0x3c5900ba5ae22901df8ef5be6b172dc5f451a2835ba0a8645ed9056898863a0e",
+      "block": 12295110,
+      "gasUsed": "19268085",
+      "contractAddress": "0x5235E5105689C754A24255eE239cca6dAB3dab2b",
+      "rehearsalGas": "2726505"
+    },
+    {
+      "index": 12,
+      "label": "task: mint",
+      "from": "deployer",
+      "tx": "0x5dce09802623f903a06bdadc77e36358d5c7060c253388962890091ed0746f19",
+      "block": 12295111,
+      "gasUsed": "3310743",
+      "rehearsalGas": "519054"
+    },
+    {
+      "index": 13,
+      "label": "task: fund",
+      "from": "deployer",
+      "tx": "0x65ce9084163545c66a67f04df783cfb9d87ac673c27e1591e9c5a36cdc6649aa",
+      "block": 12295121,
+      "gasUsed": "381329",
+      "rehearsalGas": "114342"
+    },
+    {
+      "index": 14,
+      "label": "task: freeze",
+      "from": "deployer",
+      "tx": "0x675acf6fc471adbd2fceba5db658f9ab8c595165617969166dca2649a8492c90",
+      "block": 12295122,
+      "gasUsed": "131851",
+      "rehearsalGas": "49793"
+    },
+    {
+      "index": 15,
+      "label": "mandate: register coord",
+      "from": "deployer",
+      "tx": "0x94693a4a1cb4af53af7ab28f56d9389cda014471ab373e7e02ab2cfe81a5b99b",
+      "block": 12295123,
+      "gasUsed": "1041370",
+      "rehearsalGas": "254421"
+    },
+    {
+      "index": 16,
+      "label": "mandate: rival self-declares (refused)",
+      "from": "rival",
+      "tx": "0xf49bc900e248e527e712f9e3867bdc540e597a915778f5c58566a952f165e499",
+      "block": 12295124,
+      "gasUsed": "33688",
+      "reverted": true,
+      "revertReason": "STR_NotPublisher",
+      "rehearsalGas": "35872"
+    },
+    {
+      "index": 17,
+      "label": "A: form",
+      "from": "coord",
+      "tx": "0x5acbafdef568a64a351fae06540547599a0fa0e69142bfe7447db0945a80b8a0",
+      "block": 12295125,
+      "gasUsed": "7727621",
+      "rehearsalGas": "1671854"
+    },
+    {
+      "index": 18,
+      "label": "A: openCall (DELEGATED)",
+      "from": "coord",
+      "tx": "0xd75085df84338c7ec2c89a5b2d114e1e6c6976db24a146ffc1e7220eaf7f2405",
+      "block": 12295139,
+      "gasUsed": "2164610",
+      "rehearsalGas": "498093"
+    },
+    {
+      "index": 19,
+      "label": "A: rival openCall (NONE, same task)",
+      "from": "rival",
+      "tx": "0x81eaa9bb2a9e43dbbc8199623e2eb3eaa26fece902c206a442ac3fe73cd820c8",
+      "block": 12295140,
+      "gasUsed": "1940265",
+      "rehearsalGas": "442588"
+    },
+    {
+      "index": 20,
+      "label": "A: rival openCall (DELEGATED, refused)",
+      "from": "rival",
+      "tx": "0x4615933bc77f4b8cd68603a16f8e525ec6220334381ead8d954267627022b99e",
+      "block": 12295141,
+      "gasUsed": "62360",
+      "reverted": true,
+      "revertReason": "STR_MandateNotHeld",
+      "rehearsalGas": "55130"
+    },
+    {
+      "index": 21,
+      "label": "A: authorize sink for callA",
+      "from": "coord",
+      "tx": "0x2a64b6e6fb7e0e99bb76eff98c48764a1867aba56d2353dc55cd6e237c89bb0d",
+      "block": 12295143,
+      "gasUsed": "303507",
+      "rehearsalGas": "123725"
+    },
+    {
+      "index": 22,
+      "label": "A: openRound 1 (BATCH, ranked module)",
+      "from": "coord",
+      "tx": "0x371571057db540f7691a87a7cfd20d70da2906c715a1824df17bdd3cc97f976b",
+      "block": 12295144,
+      "gasUsed": "1704719",
+      "rehearsalGas": "383731"
+    },
+    {
+      "index": 23,
+      "label": "A: assent w1 (ask 5, expires in 12 min)",
+      "from": "deployer",
+      "tx": "0x469f954af22ba498042e823bd679aa9da6c045c6b42f430b3dad282fbe91f7bf",
+      "block": 12295145,
+      "gasUsed": "2149372",
+      "rehearsalGas": "483792"
+    },
+    {
+      "index": 24,
+      "label": "A: assent w2 (ask 3)",
+      "from": "deployer",
+      "tx": "0x0ba30694a6f52473e1c54a907bea33c14c258d6710c487db039959b4a77975c9",
+      "block": 12295146,
+      "gasUsed": "1953520",
+      "rehearsalGas": "449592"
+    },
+    {
+      "index": 25,
+      "label": "A: assent w3 (ask 4)",
+      "from": "deployer",
+      "tx": "0x97d54dd794d1f82deb66e61c7de21d1e5b78201caab37f28589d6c659b0d614a",
+      "block": 12295147,
+      "gasUsed": "1953544",
+      "rehearsalGas": "449592"
+    },
+    {
+      "index": 26,
+      "label": "A: assent c1 (ask 3)",
+      "from": "deployer",
+      "tx": "0xe9a9fe77262240c979399c2f7cc79ac8853bcd39bca4414c132aeda42c35f340",
+      "block": 12295148,
+      "gasUsed": "1953482",
+      "rehearsalGas": "449580"
+    },
+    {
+      "index": 27,
+      "label": "A: assent rv (reviewer)",
+      "from": "deployer",
+      "tx": "0xe1adb058dcdc1ef045376b327adea122a9744057cc8e42e6bfa0c9a48014523a",
+      "block": 12295149,
+      "gasUsed": "1845574",
+      "rehearsalGas": "429666"
+    },
+    {
+      "index": 28,
+      "label": "A: closeIntake (recruiter, early)",
+      "from": "coord",
+      "tx": "0xefab15cb8d6ae0f3897222c684d4a084af329ebde3656e9b6f3604b862a7135c",
+      "block": 12295150,
+      "gasUsed": "186398",
+      "rehearsalGas": "96778"
+    },
+    {
+      "index": 29,
+      "label": "A: selectByModule",
+      "from": "deployer",
+      "tx": "0xd5b8d9fc0d66e0eb25869e65fc7754effbfb0e989b825e71ad4bdca32b69084c",
+      "block": 12295151,
+      "gasUsed": "959958",
+      "rehearsalGas": "445758"
+    },
+    {
+      "index": 30,
+      "label": "A: deliver w2",
+      "from": "deployer",
+      "tx": "0x83576efb86419e9b8a3103a21702ff7619d58398d27d0f991926820b21b7b614",
+      "block": 12295164,
+      "gasUsed": "1520448",
+      "rehearsalGas": "509723"
+    },
+    {
+      "index": 31,
+      "label": "A: deliver c1",
+      "from": "deployer",
+      "tx": "0xaef2d3266b1a46182cada61c47507611131517b657d83ff744ae222096677ed9",
+      "block": 12295165,
+      "gasUsed": "1128742",
+      "rehearsalGas": "441349"
+    },
+    {
+      "index": 32,
+      "label": "A: coverage before reviewer",
+      "read": true,
+      "block": 12295165,
+      "result": {
+        "met": false,
+        "missing": [
+          "0x4d6df248c346f8e44caed1ae0425fc572afe51cc97c22054d85a5a492e3be35b"
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "label": "A: rosterMet before reviewer",
+      "read": true,
+      "block": 12295165,
+      "result": false
+    },
+    {
+      "index": 34,
+      "label": "A: deliver rv",
+      "from": "deployer",
+      "tx": "0x99ca382c7d8e63c430bc7533f040a3180feef2e123c64497d0a10e6053f388a9",
+      "block": 12295167,
+      "gasUsed": "1325371",
+      "rehearsalGas": "476312"
+    },
+    {
+      "index": 35,
+      "label": "A: coverage after reviewer",
+      "read": true,
+      "block": 12295167,
+      "result": {
+        "met": true,
+        "missing": []
+      }
+    },
+    {
+      "index": 36,
+      "label": "A: rosterMet after reviewer",
+      "read": true,
+      "block": 12295167,
+      "result": true
+    },
+    {
+      "index": 37,
+      "label": "A: activate (ROSTER_MET, anyone)",
+      "from": "deployer",
+      "tx": "0x30aba5a879aba2b20bc8354c4321508a7cf427af5d6cb049b4df7cc347b16de4",
+      "block": 12295168,
+      "gasUsed": "193412",
+      "rehearsalGas": "89280"
+    },
+    {
+      "index": 38,
+      "label": "A: swarm state",
+      "read": true,
+      "block": 12295168,
+      "result": {
+        "state": 2,
+        "phase": 0,
+        "commitmentVersion": 1
+      }
+    },
+    {
+      "index": 39,
+      "label": "A: authorizedFor(w2, data:read-raw)",
+      "read": true,
+      "block": 12295168,
+      "result": {
+        "authorized": true,
+        "termsVersion": 1,
+        "charterCurrent": true
+      }
+    },
+    {
+      "index": 40,
+      "label": "A: authorizedFor(w2, publish:signoff)",
+      "read": true,
+      "block": 12295168,
+      "result": {
+        "authorized": false,
+        "termsVersion": 1,
+        "charterCurrent": true
+      }
+    },
+    {
+      "index": 41,
+      "label": "A: closeRound 1",
+      "from": "coord",
+      "tx": "0x03fa9e07b93a5bbac3ba70c500b30e50f13a8e5eeb7c5a48917b66964f2b1506",
+      "block": 12295169,
+      "gasUsed": "166277",
+      "rehearsalGas": "76773"
+    },
+    {
+      "index": 42,
+      "label": "A: round 1",
+      "read": true,
+      "block": 12295169,
+      "result": {
+        "state": 4,
+        "outcome": 1,
+        "delivered": 3,
+        "assents": 5
+      }
+    },
+    {
+      "index": 43,
+      "label": "A: wait for w1's assent to expire",
+      "waitedUntil": 1796729943
+    },
+    {
+      "index": 44,
+      "label": "A-neg: deliver w1 after expiry (refused)",
+      "from": "deployer",
+      "tx": "0x4e1ce9a8b7ce98dfeb45a596a0b59a2ff7dc9970dea522558040d081716a4f60",
+      "block": 12295189,
+      "gasUsed": "28710",
+      "reverted": true,
+      "revertReason": "STR_OfferExpired",
+      "rehearsalGas": "34222"
+    },
+    {
+      "index": 45,
+      "label": "A-neg: w1 applies on the swarm directly",
+      "from": "w1",
+      "tx": "0x6454fd274a58e31529b0f2b7da0b04fd316fc39c128c5b59b536159cebe3ba1c",
+      "block": 12295190,
+      "gasUsed": "641739",
+      "rehearsalGas": "185727"
+    },
+    {
+      "index": 46,
+      "label": "A-neg: w1 member status (CANDIDATE, not ACTIVE)",
+      "read": true,
+      "block": 12295190,
+      "result": {
+        "status": 1,
+        "exitReason": 0
+      }
+    },
+    {
+      "index": 47,
+      "label": "A-neg: w1 placement (no delivery)",
+      "read": true,
+      "block": 12295191,
+      "result": {
+        "state": 2,
+        "selection": 4,
+        "deliveredAt": 0
+      }
+    },
+    {
+      "index": 48,
+      "label": "A-neg: expire w1",
+      "from": "deployer",
+      "tx": "0x3f45d293b7c381e3b6065a28bbf479fc28650ade52bfc693c68137e04f85ee68",
+      "block": 12295192,
+      "gasUsed": "34402",
+      "rehearsalGas": "33214"
+    },
+    {
+      "index": 49,
+      "label": "B: reportLapse rv (observer)",
+      "from": "deployer",
+      "tx": "0x36d410e8a0a7370374433cd7ef464dadfe7b2df17da9d76a37f7f38c53308a6c",
+      "block": 12295193,
+      "gasUsed": "250368",
+      "rehearsalGas": "80428"
+    },
+    {
+      "index": 50,
+      "label": "B: reportLapse w2 (observer; w2 will leave instead of being replaced)",
+      "from": "deployer",
+      "tx": "0x54755c463ddcf7ed804b07e92a2c7b1ebc90298f4846961440c599b3e7af2e8d",
+      "block": 12295194,
+      "gasUsed": "250368",
+      "rehearsalGas": "80428"
+    },
+    {
+      "index": 51,
+      "label": "B: lapseStanding rv (cure window running)",
+      "read": true,
+      "block": 12295194,
+      "result": false
+    },
+    {
+      "index": 52,
+      "label": "B: openRound 2 (reviewer backfill)",
+      "from": "coord",
+      "tx": "0x42d7414b5f936bd36191adf6d77851c5af8d51273d20ade5b75a2a2728e51d85",
+      "block": 12295196,
+      "gasUsed": "1371165",
+      "rehearsalGas": "314137"
+    },
+    {
+      "index": 53,
+      "label": "B: assent rv2 (reviewer)",
+      "from": "deployer",
+      "tx": "0x1c2af7b4a66833447ac91cabe5ec732a0e277f534499c80aa64a59a5a78092d3",
+      "block": 12295197,
+      "gasUsed": "2041464",
+      "rehearsalGas": "463878"
+    },
+    {
+      "index": 54,
+      "label": "B: select rv2 DELIVERABLE",
+      "from": "coord",
+      "tx": "0xf5b11ea66de377b4483555e9f48a9aa2577588f7d77f99ec8150ce2155380fe0",
+      "block": 12295205,
+      "gasUsed": "172139",
+      "rehearsalGas": "75319"
+    },
+    {
+      "index": 55,
+      "label": "B: wait for the cure window to pass",
+      "waitedUntil": 1796730402
+    },
+    {
+      "index": 56,
+      "label": "B: lapseStanding rv (standing)",
+      "read": true,
+      "block": 12295223,
+      "result": true
+    },
+    {
+      "index": 57,
+      "label": "B3a: deliverSubstitute rv2 for rv",
+      "from": "deployer",
+      "tx": "0xf0936288a1e7b7a394e124f750ef1f9b89d40ecb038a1f3fde0571ed04500ded",
+      "block": 12295225,
+      "gasUsed": "1582519",
+      "rehearsalGas": "550194"
+    },
+    {
+      "index": 58,
+      "label": "B3a: rv member status (EXITED, REPLACED)",
+      "read": true,
+      "block": 12295225,
+      "result": {
+        "status": 4,
+        "exitReason": 5
+      }
+    },
+    {
+      "index": 59,
+      "label": "B3a: rv2 member status (ACTIVE)",
+      "read": true,
+      "block": 12295226,
+      "result": {
+        "status": 2,
+        "exitReason": 0
+      }
+    },
+    {
+      "index": 60,
+      "label": "B3a: rv2 receipt",
+      "read": true,
+      "block": 12295226,
+      "result": {
+        "kind": 1,
+        "method": 2,
+        "seatEpoch": "0",
+        "previous": "0xcf0ef916c94239185952d497e1b92703edbc7a4d2c6e3c57d2cb09e9e3ec3dce"
+      }
+    },
+    {
+      "index": 61,
+      "label": "B3a: authorizedFor(rv, review) now false",
+      "read": true,
+      "block": 12295226,
+      "result": {
+        "authorized": false,
+        "termsVersion": 1,
+        "charterCurrent": false
+      }
+    },
+    {
+      "index": 62,
+      "label": "B: closeRound 2",
+      "from": "coord",
+      "tx": "0xb662f9414d683381c56f0aa000e8371e9434de0d339aa1184a5ba7a734c2fb49",
+      "block": 12295228,
+      "gasUsed": "159331",
+      "rehearsalGas": "69827"
+    },
+    {
+      "index": 63,
+      "label": "B3b: w2 leaves the swarm",
+      "from": "w2",
+      "tx": "0xf532e8a4417ffd556fc7eaf272feeb90caa3d6fa58ccdb171d368e2dc652e6bc",
+      "block": 12295229,
+      "gasUsed": "205291",
+      "rehearsalGas": "86759"
+    },
+    {
+      "index": 64,
+      "label": "B3b: coverage after w2 left",
+      "read": true,
+      "block": 12295229,
+      "result": {
+        "met": false,
+        "missing": [
+          "0x0e3a19745aa9b7079f93a3673c0bba2e976f355a1a9469cbe536fcb9df620fc1"
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "label": "B3c: openRound 3 (worker backfill)",
+      "from": "coord",
+      "tx": "0x47009514c870d4e6da4db31c6a5a9c94ba8abf6917357095f08c0d5ef84a4667",
+      "block": 12295230,
+      "gasUsed": "1371165",
+      "rehearsalGas": "314137"
+    },
+    {
+      "index": 66,
+      "label": "B3c: assent w3 (worker)",
+      "from": "deployer",
+      "tx": "0xa311a250593e68b2faf69c05e21495534bdec2471484b90064b4345247968989",
+      "block": 12295231,
+      "gasUsed": "1943520",
+      "rehearsalGas": "446792"
+    },
+    {
+      "index": 67,
+      "label": "B3c: select w3 DELIVERABLE",
+      "from": "coord",
+      "tx": "0x578cc05f778c93db4ed34e412d52d5c68e2bb61930fc9a49e299c1e94a992a35",
+      "block": 12295242,
+      "gasUsed": "172139",
+      "rehearsalGas": "75319"
+    },
+    {
+      "index": 68,
+      "label": "B3b: deliverSubstitute w3 for w2 (refused: w2 left)",
+      "from": "deployer",
+      "tx": "0x3409615664d80f27dc6ec1d1fb06da0faaee5c3395b67e9dd6b72faf185f292d",
+      "block": 12295243,
+      "gasUsed": "189144",
+      "reverted": true,
+      "revertReason": "SPA_PreviousNotSeated",
+      "rehearsalGas": "183565"
+    },
+    {
+      "index": 69,
+      "label": "B3c: deliver w3 (ordinary admission fills the vacancy)",
+      "from": "deployer",
+      "tx": "0xc69ef5f6ce4a7d0bbf3f58abe21308c0b7ec09473329600e1fd6c928c7ab5951",
+      "block": 12295244,
+      "gasUsed": "1227502",
+      "rehearsalGas": "459237"
+    },
+    {
+      "index": 70,
+      "label": "B3c: coverage restored",
+      "read": true,
+      "block": 12295244,
+      "result": {
+        "met": true,
+        "missing": []
+      }
+    },
+    {
+      "index": 71,
+      "label": "B3c: w3 receipt",
+      "read": true,
+      "block": 12295244,
+      "result": {
+        "kind": 1,
+        "method": 1,
+        "seatEpoch": "0"
+      }
+    },
+    {
+      "index": 72,
+      "label": "B: closeRound 3",
+      "from": "coord",
+      "tx": "0x89878df0a87c83e63271b1c4692af7ae4b2adb8e560fb21c7e4279582cebe13b",
+      "block": 12295246,
+      "gasUsed": "159331",
+      "rehearsalGas": "69827"
+    },
+    {
+      "index": 73,
+      "label": "D: openRound 4 (work package, terms v2)",
+      "from": "coord",
+      "tx": "0x657feed534bf3e0cbce2e2d040338ea3239e67f663dc88af525437f8c3982c62",
+      "block": 12295247,
+      "gasUsed": "1371153",
+      "rehearsalGas": "314125"
+    },
+    {
+      "index": 74,
+      "label": "D: assent c1 (incumbent worker, terms v2, no charter carried)",
+      "from": "deployer",
+      "tx": "0x372d58e2103ac3e1374c997a7e8bb7e9e41998fc2ea87c62d599fdc86b54764c",
+      "block": 12295248,
+      "gasUsed": "1287274",
+      "rehearsalGas": "318366"
+    },
+    {
+      "index": 75,
+      "label": "D: select c1 DELIVERABLE",
+      "from": "coord",
+      "tx": "0x694d1aacd575562021b9039d53e298d4964e452bd174c0b4d8888e5734f6a606",
+      "block": 12295260,
+      "gasUsed": "172127",
+      "rehearsalGas": "75319"
+    },
+    {
+      "index": 76,
+      "label": "D: worker seats before",
+      "read": true,
+      "block": 12295260,
+      "result": {
+        "active": 2,
+        "suspended": 0
+      }
+    },
+    {
+      "index": 77,
+      "label": "D: deliver c1 (INCUMBENT)",
+      "from": "deployer",
+      "tx": "0xbef3e0b6651a0bd2d570caa88386633733bdf8922e9aeaac1b050c1537d6860a",
+      "block": 12295262,
+      "gasUsed": "567522",
+      "rehearsalGas": "269282"
+    },
+    {
+      "index": 78,
+      "label": "D: worker seats after (unchanged)",
+      "read": true,
+      "block": 12295262,
+      "result": {
+        "active": 2,
+        "suspended": 0
+      }
+    },
+    {
+      "index": 79,
+      "label": "D: c1 receipt",
+      "read": true,
+      "block": 12295262,
+      "result": {
+        "kind": 2,
+        "method": 3,
+        "seatEpoch": "0"
+      }
+    },
+    {
+      "index": 80,
+      "label": "D: authorizedFor(c1 new receipt, data:read-raw)",
+      "read": true,
+      "block": 12295263,
+      "result": {
+        "authorized": true,
+        "termsVersion": 1,
+        "charterCurrent": true
+      }
+    },
+    {
+      "index": 81,
+      "label": "D: closeRound 4",
+      "from": "coord",
+      "tx": "0x45e7161074fd611171ded30400ed30b253fbe0cbcf1d3d43aac5f436b3e63927",
+      "block": 12295264,
+      "gasUsed": "159319",
+      "rehearsalGas": "69827"
+    },
+    {
+      "index": 82,
+      "label": "C: form (AMEND = council)",
+      "from": "coord",
+      "tx": "0x8824c326385a367dc1b7018920f6d7c90cd24b9256f2ebe9b120874a7a267887",
+      "block": 12295265,
+      "gasUsed": "8064061",
+      "rehearsalGas": "1727335"
+    },
+    {
+      "index": 83,
+      "label": "C: openCall (NONE)",
+      "from": "coord",
+      "tx": "0xec6bae47bde231790b84da6b9d542fbb7f8ccf852d2b098bcab3c422a3befc85",
+      "block": 12295277,
+      "gasUsed": "2162715",
+      "rehearsalGas": "489110"
+    },
+    {
+      "index": 84,
+      "label": "C: authorize sink for callC",
+      "from": "coord",
+      "tx": "0x3067e8ce26479df7b4919389101bb96c67dcbc33ca2e9c4c50067d9b993ce32c",
+      "block": 12295278,
+      "gasUsed": "417361",
+      "rehearsalGas": "149559"
+    },
+    {
+      "index": 85,
+      "label": "C: openRound 1 (ROLLING, coord selects)",
+      "from": "coord",
+      "tx": "0x01329786d68480d74b6b1b39c71c2143c98cf7777ae20fe366a8353fe68065fd",
+      "block": 12295279,
+      "gasUsed": "2038067",
+      "rehearsalGas": "453119"
+    },
+    {
+      "index": 86,
+      "label": "C: assent c1 (verifier)",
+      "from": "deployer",
+      "tx": "0x092bc04347507595b1f6e3f7f0d592dc2a295b6d051fcba2031cb3dab4b6b8f6",
+      "block": 12295280,
+      "gasUsed": "1943544",
+      "rehearsalGas": "446766"
+    },
+    {
+      "index": 87,
+      "label": "C: assent c2 (verifier)",
+      "from": "deployer",
+      "tx": "0xdce123723ed7a642b54640ebeedbaafe15539cf2a0c259f00bfea7f1afcc6e00",
+      "block": 12295281,
+      "gasUsed": "1845598",
+      "rehearsalGas": "429716"
+    },
+    {
+      "index": 88,
+      "label": "C: assent c3 (verifier)",
+      "from": "deployer",
+      "tx": "0x5ad9b45bbd1117e10534dd33d5d73e3035b3d8c1bf9f5310c3f366d4afcf8392",
+      "block": 12295282,
+      "gasUsed": "1845586",
+      "rehearsalGas": "429690"
+    },
+    {
+      "index": 89,
+      "label": "C: assent w1 as Q (worker: review + raw data)",
+      "from": "deployer",
+      "tx": "0x0c050317f54fa7a6c30d306ef3dea2fbc541d3d3620bfe0d3ae64f412ad0eb65",
+      "block": 12295283,
+      "gasUsed": "1747678",
+      "rehearsalGas": "412566"
+    },
+    {
+      "index": 90,
+      "label": "C: assent rv as R (reviewer: internal review only)",
+      "from": "deployer",
+      "tx": "0x493e7ce6af4af1dedecaf0b975693b1d081ec109028052405745c2cb2f228e28",
+      "block": 12295284,
+      "gasUsed": "1747704",
+      "rehearsalGas": "412578"
+    },
+    {
+      "index": 91,
+      "label": "C: select all five DELIVERABLE",
+      "from": "coord",
+      "tx": "0x5c4548a74bffdc4610535c2b970b6f5a1cf9d121ee7d000f3a3dbb8105ff408a",
+      "block": 12295296,
+      "gasUsed": "746355",
+      "rehearsalGas": "240255"
+    },
+    {
+      "index": 92,
+      "label": "C: deliver pCc1",
+      "from": "deployer",
+      "tx": "0x345b984d63046b7ff176f49973da424d70058db5094a0e7aa1d6e6b3dabcde0e",
+      "block": 12295297,
+      "gasUsed": "1521212",
+      "rehearsalGas": "510487"
+    },
+    {
+      "index": 93,
+      "label": "C: deliver pCc2",
+      "from": "deployer",
+      "tx": "0x7f9bebe2b845aeea63174e873a6a5b0577ba82129680650a7997a8cd7f29e563",
+      "block": 12295298,
+      "gasUsed": "1129506",
+      "rehearsalGas": "442113"
+    },
+    {
+      "index": 94,
+      "label": "C: deliver pCc3",
+      "from": "deployer",
+      "tx": "0xf72e3703ea1b30fe15a7fbea0a0f8d441f86ced1285238d24ffde520c26201f5",
+      "block": 12295299,
+      "gasUsed": "1129532",
+      "rehearsalGas": "442113"
+    },
+    {
+      "index": 95,
+      "label": "C: deliver pQ",
+      "from": "deployer",
+      "tx": "0x0a76d81903886def037913fa8e2603b7960b103cc66a2de0164fb32183c0e3b0",
+      "block": 12295300,
+      "gasUsed": "1324583",
+      "rehearsalGas": "475524"
+    },
+    {
+      "index": 96,
+      "label": "C: deliver pR",
+      "from": "deployer",
+      "tx": "0xac64a021caab94df47431e4203583211e317e5add0f1a37941f1cd2cf652bad0",
+      "block": 12295301,
+      "gasUsed": "1325346",
+      "rehearsalGas": "476313"
+    },
+    {
+      "index": 97,
+      "label": "C: activate",
+      "from": "deployer",
+      "tx": "0x2fd4db9fd2435fd68cd357a96b36388adddfd7c45f12ff4f12163685accc3e03",
+      "block": 12295302,
+      "gasUsed": "200361",
+      "rehearsalGas": "96241"
+    },
+    {
+      "index": 98,
+      "label": "C: coverage",
+      "read": true,
+      "block": 12295302,
+      "result": {
+        "met": true,
+        "missing": []
+      }
+    },
+    {
+      "index": 99,
+      "label": "C1: council.open AMEND (material: new commitment)",
+      "from": "deployer",
+      "tx": "0xfa97b35969971d28b5721bf3f0213a2339ce52b8f6098463e18f037d0567db0c",
+      "block": 12295303,
+      "gasUsed": "5876737",
+      "rehearsalGas": "1346824"
+    },
+    {
+      "index": 100,
+      "label": "C1: c1 votes yes",
+      "from": "c1",
+      "tx": "0x95ba7aa15e7d8e28bf60003b013c97a2955a6f6c8b3deb63c6b609f8562caeb3",
+      "block": 12295323,
+      "gasUsed": "275838",
+      "rehearsalGas": "105398"
+    },
+    {
+      "index": 101,
+      "label": "C1: c2 votes yes",
+      "from": "c2",
+      "tx": "0x13de49a518596863a12eeecdf4b60e25888001941e4c27d854b37344837886b7",
+      "block": 12295324,
+      "gasUsed": "178459",
+      "rehearsalGas": "88839"
+    },
+    {
+      "index": 102,
+      "label": "C1: settleRound",
+      "from": "deployer",
+      "tx": "0xabace57a87d327e7dc5e7d6d29e50ea116f5d62e7ebb595a03f3db89d615bfb1",
+      "block": 12295325,
+      "gasUsed": "119296",
+      "rehearsalGas": "103296"
+    },
+    {
+      "index": 103,
+      "label": "C1: decision result",
+      "read": true,
+      "block": 12295325,
+      "result": {
+        "state": 4,
+        "outcomeType": 1,
+        "outcomeYes": true,
+        "effectClass": 1,
+        "consumer": "0x5235E5105689C754A24255eE239cca6dAB3dab2b"
+      }
+    },
+    {
+      "index": 104,
+      "label": "C1: council.execute (the AMEND authority amends)",
+      "from": "deployer",
+      "tx": "0x2c9f55720df3e1cb100688f46f85f4c3612afcd3a3806f878ebb516d88352e53",
+      "block": 12295326,
+      "gasUsed": "573875",
+      "rehearsalGas": "258817"
+    },
+    {
+      "index": 105,
+      "label": "C1: swarm C after amendment",
+      "read": true,
+      "block": 12295326,
+      "result": {
+        "state": 2,
+        "charterHash": "0xc3149cf8dafebe94c502b9d59902a0e97edaa7b04b8c6787b940973235ac1869",
+        "charterVersion": 2,
+        "commitmentVersion": 2,
+        "exitWindowUntil": 1796904540
+      }
+    },
+    {
+      "index": 106,
+      "label": "C2: R member status (still ACTIVE)",
+      "read": true,
+      "block": 12295326,
+      "result": {
+        "status": 2,
+        "exitReason": 0
+      }
+    },
+    {
+      "index": 107,
+      "label": "C2: R accepted commitment version (old)",
+      "read": true,
+      "block": 12295327,
+      "result": {
+        "charterHash": "0xc2c68488218e297a39e2a82be2b25feec711eab5867d1b94de5212c8bbf4b291",
+        "charterVersion": 1,
+        "commitmentVersion": 1
+      }
+    },
+    {
+      "index": 108,
+      "label": "C3: authorizedFor(R, publish:signoff) false",
+      "read": true,
+      "block": 12295327,
+      "result": {
+        "authorized": false,
+        "termsVersion": 1,
+        "charterCurrent": false
+      }
+    },
+    {
+      "index": 109,
+      "label": "C3: authorizedFor(R, review:internal) true, charter not current",
+      "read": true,
+      "block": 12295327,
+      "result": {
+        "authorized": true,
+        "termsVersion": 1,
+        "charterCurrent": false
+      }
+    },
+    {
+      "index": 110,
+      "label": "C4: Q accepts charter v2",
+      "from": "w1",
+      "tx": "0x2bba66ab75e1e53eb2ecd51b99c8af1c30a349c371fea46d2b246ea8f98f4357",
+      "block": 12295328,
+      "gasUsed": "98194",
+      "rehearsalGas": "67794"
+    },
+    {
+      "index": 111,
+      "label": "C4: Q reaffirms (publish + raw data)",
+      "from": "w1",
+      "tx": "0x9c8c1d6a777a4e1b0e198abd4d17ca353d0983319c5a8def3eeb72d84017ecc8",
+      "block": 12295329,
+      "gasUsed": "64397",
+      "rehearsalGas": "48997"
+    },
+    {
+      "index": 112,
+      "label": "C4: authorizedFor(Q, publish:signoff) true, v2, charter current",
+      "read": true,
+      "block": 12295329,
+      "result": {
+        "authorized": true,
+        "termsVersion": 2,
+        "charterCurrent": true
+      }
+    },
+    {
+      "index": 113,
+      "label": "C4: authorizedFor(R, publish:signoff) still false",
+      "read": true,
+      "block": 12295329,
+      "result": {
+        "authorized": false,
+        "termsVersion": 1,
+        "charterCurrent": false
+      }
+    },
+    {
+      "index": 114,
+      "label": "C: closeRound 1",
+      "from": "coord",
+      "tx": "0x470397944898125a5fc3d5e8da5b70023d50d86cf792db155041f5262dd3a49e",
+      "block": 12295330,
+      "gasUsed": "173223",
+      "rehearsalGas": "83719"
+    },
+    {
+      "index": 115,
+      "label": "C: round 1",
+      "read": true,
+      "block": 12295330,
+      "result": {
+        "state": 4,
+        "outcome": 1,
+        "delivered": 5
+      }
+    },
+    {
+      "index": 116,
+      "label": "NativeBondModule",
+      "from": "deployer",
+      "tx": "0xff1699176b72840412c93f3979085541a024610168e6a2a3353e89afded49080",
+      "block": 12295331,
+      "gasUsed": "4804042",
+      "contractAddress": "0x3C30c87D03487241CcC12384Af5f4E471fFa1477",
+      "rehearsalGas": "707866"
+    },
+    {
+      "index": 117,
+      "label": "fund b1",
+      "from": "deployer",
+      "tx": "0x132860454a3e7dd94ae336042ef28a9c6aa74ec260a6e0c3a77c1d1937ecaa0c",
+      "block": 12295332,
+      "gasUsed": "204600",
+      "rehearsalGas": "21000"
+    },
+    {
+      "index": 118,
+      "label": "R2: openRound 5 (bonded worker round)",
+      "from": "coord",
+      "tx": "0xe55e9e2bd61b9642dd7b8fcc6e58ee38736625350821f2c55d88952f511fc820",
+      "block": 12295333,
+      "gasUsed": "1479313",
+      "rehearsalGas": "334277"
+    },
+    {
+      "index": 119,
+      "label": "R2: rival deposits 1 wei in the bonded round",
+      "from": "rival",
+      "tx": "0xcaa65f7a0af85000b3db70288d2d56fc81c95e6d9a1ea3184054710c28dd21c7",
+      "block": 12295334,
+      "gasUsed": "248700",
+      "rehearsalGas": "72260"
+    },
+    {
+      "index": 120,
+      "label": "R2: deposit record of b1's placement (empty)",
+      "read": true,
+      "block": 12295334,
+      "result": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "index": 121,
+      "label": "R2: deposit record of the rival's own placement",
+      "read": true,
+      "block": 12295335,
+      "result": "0xf9eC1152c500B890e295721E43EF8e3D96E6548D"
+    },
+    {
+      "index": 122,
+      "label": "R2: rival reclaims",
+      "from": "rival",
+      "tx": "0x34bb062ff32281a10bfbba68ab3d8fd23de2cbe6689e503ba81bb3b1175a4332",
+      "block": 12295336,
+      "gasUsed": "43073",
+      "rehearsalGas": "34513"
+    },
+    {
+      "index": 123,
+      "label": "R2: deposit record of the rival's placement after reclaim (cleared)",
+      "read": true,
+      "block": 12295336,
+      "result": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "index": 124,
+      "label": "R2: b1 deposits the bond",
+      "from": "b1",
+      "tx": "0x71938a30583db5e1cc73f26c1968fb152156b762f2f9b9b31095144a7201cee6",
+      "block": 12295337,
+      "gasUsed": "248700",
+      "rehearsalGas": "72260"
+    },
+    {
+      "index": 125,
+      "label": "R2: rival relays b1's assent with a substituted charter signature (refused)",
+      "from": "rival",
+      "tx": "0xa58e2d33679d75c4681b48204dd244920996ef74b0eb07804949c88f16da33cf",
+      "block": 12295338,
+      "gasUsed": "66456",
+      "reverted": true,
+      "revertReason": "STR_BadSignature",
+      "rehearsalGas": "40425"
+    },
+    {
+      "index": 126,
+      "label": "R2: b1 assent nonce after the refused relay (unchanged)",
+      "read": true,
+      "block": 12295338,
+      "result": 0
+    },
+    {
+      "index": 127,
+      "label": "R2: assent b1 (relayed with its own charter signature)",
+      "from": "deployer",
+      "tx": "0x1ee15b5c4d55ce3a8b67c7ebd2883f16ac98bbcbd8b357ac8c914ae6f20dd4ba",
+      "block": 12295339,
+      "gasUsed": "2041438",
+      "rehearsalGas": "463904"
+    },
+    {
+      "index": 128,
+      "label": "R2: b1 assent nonce after the genuine relay",
+      "read": true,
+      "block": 12295339,
+      "result": 1
+    },
+    {
+      "index": 129,
+      "label": "R2: select b1 DELIVERABLE",
+      "from": "coord",
+      "tx": "0x7d236cea8041a3809908d716e829a55aa11f4e9cbc78b409812123a3faaac267",
+      "block": 12295354,
+      "gasUsed": "172139",
+      "rehearsalGas": "75319"
+    },
+    {
+      "index": 130,
+      "label": "R2: deliver b1 (locks b1's own deposit)",
+      "from": "deployer",
+      "tx": "0x7ec898be50f55b25a9047299f7a1ad935c967615ea56726e522ecd157ef31648",
+      "block": 12295355,
+      "gasUsed": "1350282",
+      "rehearsalGas": "493549"
+    },
+    {
+      "index": 131,
+      "label": "R2: bond locked for b1",
+      "read": true,
+      "block": 12295356,
+      "result": "1000000000000000"
+    },
+    {
+      "index": 132,
+      "label": "R2: b1 member status (ACTIVE)",
+      "read": true,
+      "block": 12295356,
+      "result": {
+        "status": 2,
+        "exitReason": 0
+      }
+    },
+    {
+      "index": 133,
+      "label": "R2: b1 receipt",
+      "read": true,
+      "block": 12295356,
+      "result": {
+        "state": 3,
+        "kind": 1,
+        "method": 1,
+        "seatEpoch": "0"
+      }
+    },
+    {
+      "index": 134,
+      "label": "R2: closeRound 5",
+      "from": "coord",
+      "tx": "0x35e8d71bd844cd8d8f88493c04819f130b529332976fcf41891e95f96af36cda",
+      "block": 12295358,
+      "gasUsed": "159331",
+      "rehearsalGas": "69827"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "batch": 4,
+  "nextAfter": 43,
+  "waitUntil": 1796729943,
+  "txs": [
+    {
+      "index": 30,
+      "label": "A: deliver w2",
+      "from": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+      "to": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "data": "0x0fa566fa427b13088808c009c0fd4079154d84589c5e10fc025cc5befb8dcea944c0ca2a",
+      "nonce": 74,
+      "gasLimit": "6216676",
+      "raw": "0x02f89183aa36a74a83989680841dcd6500835edbe49451592eba5fdb535b50dabd59ff9fd957c9ff829280a40fa566fa427b13088808c009c0fd4079154d84589c5e10fc025cc5befb8dcea944c0ca2ac080a0d17bb0c02bf655aed72762a3a62c4cf5a28551421cd3f23ce05ce98455e9f51ca024416a8af811d8bca2ea8bc83353df007fff834980ff49f0db027327884c8eeb",
+      "hash": "0x83576efb86419e9b8a3103a21702ff7619d58398d27d0f991926820b21b7b614",
+      "predictedAddress": null
+    },
+    {
+      "index": 31,
+      "label": "A: deliver c1",
+      "from": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+      "to": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "data": "0x0fa566faee4cf65f4362ce888082397937f7735b8974c1fe412cb01e49f0bed1578a6c7c",
+      "nonce": 75,
+      "gasLimit": "5396188",
+      "raw": "0x02f89183aa36a74b83989680841dcd6500835256dc9451592eba5fdb535b50dabd59ff9fd957c9ff829280a40fa566faee4cf65f4362ce888082397937f7735b8974c1fe412cb01e49f0bed1578a6c7cc001a0839b87a37330b48bff95bd5930d09283d044ae4b3955616fd2cdc353b57e1640a00e977270289aa7cdbdded3b0b1ac8ed74af48ab341af083883077af1af5c1dcf",
+      "hash": "0xaef2d3266b1a46182cada61c47507611131517b657d83ff744ae222096677ed9",
+      "predictedAddress": null
+    },
+    {
+      "index": 32,
+      "label": "A: coverage before reviewer",
+      "read": true,
+      "to": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "data": "0x3a94ff9d901c00b4addff6563209fb685b189f9352b5019672f08620ed9ee6542024f02e"
+    },
+    {
+      "index": 33,
+      "label": "A: rosterMet before reviewer",
+      "read": true,
+      "to": "0x2C1065a0a892619c1c4288abaf319326C303a1bc",
+      "data": "0x4b76479327b5cae0144e405772191956dfabbd4f3ddbe1686181f66210caaaaf6265e385"
+    },
+    {
+      "index": 34,
+      "label": "A: deliver rv",
+      "from": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+      "to": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "data": "0x0fa566facf0ef916c94239185952d497e1b92703edbc7a4d2c6e3c57d2cb09e9e3ec3dce",
+      "nonce": 76,
+      "gasLimit": "5815744",
+      "raw": "0x02f89183aa36a74c83989680841dcd65008358bdc09451592eba5fdb535b50dabd59ff9fd957c9ff829280a40fa566facf0ef916c94239185952d497e1b92703edbc7a4d2c6e3c57d2cb09e9e3ec3dcec001a0c6ec42183370e7923432135066edd0e8ed91f7f9f0141358c646c0526fdefa97a01893c59832d03352bb3b6b17ac87d5c6aa83b345a265c605ac2b959bf8fa62bc",
+      "hash": "0x99ca382c7d8e63c430bc7533f040a3180feef2e123c64497d0a10e6053f388a9",
+      "predictedAddress": null
+    },
+    {
+      "index": 35,
+      "label": "A: coverage after reviewer",
+      "read": true,
+      "to": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "data": "0x3a94ff9d901c00b4addff6563209fb685b189f9352b5019672f08620ed9ee6542024f02e"
+    },
+    {
+      "index": 36,
+      "label": "A: rosterMet after reviewer",
+      "read": true,
+      "to": "0x2C1065a0a892619c1c4288abaf319326C303a1bc",
+      "data": "0x4b76479327b5cae0144e405772191956dfabbd4f3ddbe1686181f66210caaaaf6265e385"
+    },
+    {
+      "index": 37,
+      "label": "A: activate (ROSTER_MET, anyone)",
+      "from": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+      "to": "0x2C1065a0a892619c1c4288abaf319326C303a1bc",
+      "data": "0x59db6e8527b5cae0144e405772191956dfabbd4f3ddbe1686181f66210caaaaf6265e385",
+      "nonce": 77,
+      "gasLimit": "1171360",
+      "raw": "0x02f89183aa36a74d83989680841dcd65008311dfa0942c1065a0a892619c1c4288abaf319326c303a1bc80a459db6e8527b5cae0144e405772191956dfabbd4f3ddbe1686181f66210caaaaf6265e385c001a093c2a387c85912a803c5752d7b886e8b050d9e654f0d5e3be676f303f7a6e6c5a05aac210a296db62a5f1c4288bc3bdca523bdf1f77ea1a8d10d1b646ea3a84dda",
+      "hash": "0x30aba5a879aba2b20bc8354c4321508a7cf427af5d6cb049b4df7cc347b16de4",
+      "predictedAddress": null
+    },
+    {
+      "index": 38,
+      "label": "A: swarm state",
+      "read": true,
+      "to": "0x2C1065a0a892619c1c4288abaf319326C303a1bc",
+      "data": "0xffdeaa7127b5cae0144e405772191956dfabbd4f3ddbe1686181f66210caaaaf6265e385"
+    },
+    {
+      "index": 39,
+      "label": "A: authorizedFor(w2, data:read-raw)",
+      "read": true,
+      "to": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "data": "0x832e66d2427b13088808c009c0fd4079154d84589c5e10fc025cc5befb8dcea944c0ca2aaea80578f5b534b6d135591e5cc8be742dca8b348dde24592212cac0792355d500000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000001b47461dc72a37cc82c98ac626d5ae9c406fb314d105fcb5d1b8386779e81ed11"
+    },
+    {
+      "index": 40,
+      "label": "A: authorizedFor(w2, publish:signoff)",
+      "read": true,
+      "to": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "data": "0x832e66d2427b13088808c009c0fd4079154d84589c5e10fc025cc5befb8dcea944c0ca2a6775ef3b4cd0984ed6f2340bcb9d505c9c0deb2b8f5bf32d4cefd0b9173e69b200000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "index": 41,
+      "label": "A: closeRound 1",
+      "from": "0x9775b9739302A7591bfa57DBC047706624afc780",
+      "to": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "data": "0x7d042dfd616c9f35af4eb30e5419fe89a6a4e23b0b28a62039268f6bfb16905ec0a8574b",
+      "nonce": 26,
+      "gasLimit": "1021276",
+      "raw": "0x02f89183aa36a71a83989680841dcd6500830f955c9451592eba5fdb535b50dabd59ff9fd957c9ff829280a47d042dfd616c9f35af4eb30e5419fe89a6a4e23b0b28a62039268f6bfb16905ec0a8574bc001a02caf9e21d929e44d1144bb7a127a4683bdfaee4f9576dd8c411aa9cb0baf6daaa014343633ce9e8ccf0084e09e480791d4aad95d6d6dd2d51a47ec28957da79189",
+      "hash": "0x03fa9e07b93a5bbac3ba70c500b30e50f13a8e5eeb7c5a48917b66964f2b1506",
+      "predictedAddress": null
+    },
+    {
+      "index": 42,
+      "label": "A: round 1",
+      "read": true,
+      "to": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+      "data": "0xdd2be61d616c9f35af4eb30e5419fe89a6a4e23b0b28a62039268f6bfb16905ec0a8574b"
+    }
+  ],
+  "reads": []
+}

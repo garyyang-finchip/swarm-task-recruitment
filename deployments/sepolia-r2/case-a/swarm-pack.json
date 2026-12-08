@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "specHash": null,
+  "origin": {
+    "kind": "sai.origin.task",
+    "ref": "0x0000000000000000000000000000000000000000000000000000000000000037",
+    "description": "Formed by the coordinator to fulfil the ERC-8414 task below; ref = the task token id (left-padded to 32 bytes), as the registry call recorded it"
+  },
+  "charter": {
+    "hash": "0xe6e8fdad254f7a8600f1b9e1bde98eb349366f95de938540d9f932bcb5461a89",
+    "hashOf": "keccak256(\"str-evidence charter A v1\")",
+    "description": "Evidence-run charter: the swarm delivers the fulfilment of the bound task; workers own one track each, the reviewer signs off internal review; data access per the recruitment action set."
+  },
+  "objective": {
+    "kind": "TERMINAL",
+    "objectiveHash": "0x09a2385f0c15151aff2ffdbd8a5d1e2f6f9b15ee158363c87051235d8683b658",
+    "goal": "Deliver the accepted fulfilment of the bound ERC-8414 task (Sepolia evidence run of Swarm Task Recruitment, Case A).",
+    "acceptance": {
+      "kind": "obligation",
+      "obligation": {
+        "chainId": 11155111,
+        "target": "0xA62059A498E40C4Ae4aF926E2B00C1Ff122bDdb7",
+        "id": "55",
+        "taskHash": "0x7f88af9c5949dac2096630a39e7b04d1bd6f285ac1ee2041f0cdde82cc06685e"
+      }
+    },
+    "successCriteria": [
+      "A submission citing the task's current version is accepted by the task's acceptance authority"
+    ]
+  },
+  "commitment": {
+    "hash": "0x1dff6515929f9b6c3db87520ae04ae68e1d0f259e65943613aa3d47ab0b7fd11",
+    "allocation": [
+      {
+        "phase": "phase",
+        "rule": "role-weighted",
+        "params": {
+          "worker": 80,
+          "reviewer": 20
+        }
+      }
+    ],
+    "costs": [
+      "No bond in rounds 1 to 4; round 5 requires a deposit of 0.001 ETH in the round's bond module, made by the placement's own account and locked at delivery"
+    ],
+    "liabilities": [
+      "A seat left before conclusion earns nothing"
+    ],
+    "dataAccess": [
+      "Workers delivered with data:read-raw receive the raw corpus",
+      "The reviewer receives every track's result bundle"
+    ],
+    "externalActions": [
+      "The coordinator submits the fulfilment to the bound task"
+    ]
+  },
+  "mode": {
+    "phases": [
+      {
+        "name": "phase",
+        "payoff": "sai.payoff.shared",
+        "topology": "sai.topology.partitioned",
+        "coordination": "sai.coordination.leader",
+        "boundary": "GATED",
+        "admission": "RECRUIT",
+        "inputWindow": 0,
+        "description": "One phase. The coordinator leads; seats are filled only through the recruitment registry (GATED boundary, ADMIT held by the sink)."
+      }
+    ]
+  },
+  "roles": [
+    {
+      "roleId": "0x0e3a19745aa9b7079f93a3673c0bba2e976f355a1a9469cbe536fcb9df620fc1",
+      "name": "sai.role.worker",
+      "min": 2,
+      "max": 0,
+      "description": "Owns one track; recruited through rounds of the call; may carry data:read-raw"
+    },
+    {
+      "roleId": "0x4d6df248c346f8e44caed1ae0425fc572afe51cc97c22054d85a5a492e3be35b",
+      "name": "sai.role.reviewer",
+      "min": 1,
+      "max": 1,
+      "description": "Signs off internal review; subject to the response duty (lapse / cure / substitution)"
+    }
+  ],
+  "decisionPoints": {
+    "ADMIT": {
+      "kind": "ADDRESS",
+      "target": "0x73ba056ED973FE086380b45ce6CdbA8f3Cc65aD0",
+      "description": "the recruitment sink"
+    },
+    "others": {
+      "kind": "ADDRESS",
+      "target": "0x9775b9739302A7591bfa57DBC047706624afc780",
+      "description": "the coordinator"
+    }
+  },
+  "x-recruitment": {
+    "standard": "ERC-8536 (Swarm Task Recruitment), revision 2",
+    "registry": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+    "sink": "0x73ba056ED973FE086380b45ce6CdbA8f3Cc65aD0",
+    "obligationSource": "0x0468884F369cD2392ee924af569e383907DcA2E3",
+    "task": {
+      "chainId": 11155111,
+      "target": "0xA62059A498E40C4Ae4aF926E2B00C1Ff122bDdb7",
+      "id": "55",
+      "taskHash": "0x7f88af9c5949dac2096630a39e7b04d1bd6f285ac1ee2041f0cdde82cc06685e"
+    },
+    "callId": "0x901c00b4addff6563209fb685b189f9352b5019672f08620ed9ee6542024f02e",
+    "rounds": {
+      "1": {
+        "roundId": "0x616c9f35af4eb30e5419fe89a6a4e23b0b28a62039268f6bfb16905ec0a8574b",
+        "intake": "BATCH",
+        "selector": "MODULE (AscendingBidSelection)",
+        "poolRoot": "0xeb3ad4d849242e8c22a18ed9c524556f89de8c53766869a85a8baf0aecc736cb",
+        "termsHash": "0x0a5be8c765193c4dfe35bc0e9529f9174c5e5e5e1bdcd34b8be7e3a72078af75"
+      },
+      "2": {
+        "roundId": "0x2c73f068a0f797c2f6794b42fd5b96bf15760557f60b95fd28bfb4a055126b3e",
+        "intake": "ROLLING",
+        "purpose": "substitution of the reviewer after a standing lapse"
+      },
+      "3": {
+        "roundId": "0x7736edd35e4acee3b657e0538e1eddd5945906e170d1dd07447ca2eb8ce3d4f3",
+        "intake": "ROLLING",
+        "purpose": "backfill after worker 2 left"
+      },
+      "4": {
+        "roundId": "0xf2a5c40e443500d1bc85ce2263f4aadf1166daabc511d59e8db30aba40d94071",
+        "intake": "ROLLING",
+        "termsHash": "0x45bb668397ecb8481bed51f0a4a302bb91696702fdcd40e3d77803fc0744a9d0",
+        "purpose": "work package 2; INCUMBENT receipt for a seated member"
+      },
+      "5": {
+        "roundId": "0xd3c4f741aad86dad74261cc8849954f8232a1e37d6d78f38386e80dbc2a33986",
+        "intake": "ROLLING",
+        "bond": "0x3C30c87D03487241CcC12384Af5f4E471fFa1477",
+        "purpose": "bonded worker round (revision 2): own-account deposit, relayed assent with the charter fields signed"
+      }
+    },
+    "mandate": {
+      "kind": "DELEGATED",
+      "registeredBy": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+      "holder": "0x9775b9739302A7591bfa57DBC047706624afc780",
+      "taskVersion": 1
+    },
+    "actions": [
+      {
+        "actionRef": "0x1869c591881af24534ba519eadc9ee15954e7edb3542901abf13514ceb6d3980",
+        "label": "review:internal"
+      },
+      {
+        "actionRef": "0xaea80578f5b534b6d135591e5cc8be742dca8b348dde24592212cac0792355d5",
+        "label": "data:read-raw"
+      },
+      {
+        "actionRef": "0x6775ef3b4cd0984ed6f2340bcb9d505c9c0deb2b8f5bf32d4cefd0b9173e69b2",
+        "label": "publish:signoff"
+      }
+    ],
+    "description": "Recruitment into this swarm runs through the recruitment registry: a call bound to the task, rounds under it, assents that carry a counter-signed ERC-8447 join digest, and placement receipts delivered through the sink, which holds the swarm's ADMIT authority for this call. Membership is read from the ERC-8447 registry; the receipt is the proof of how the seat was obtained."
+  }
+}

@@ -55,12 +55,16 @@ const types = { Assent: [
   { name: "termsHash", type: "bytes32" }, { name: "dataHash", type: "bytes32" }, { name: "actionRoot", type: "bytes32" },
   { name: "bid", type: "uint256" }, { name: "groupId", type: "bytes32" }, { name: "groupSize", type: "uint16" },
   { name: "expiresAt", type: "uint64" }, { name: "revocable", type: "bool" }, { name: "charterHash", type: "bytes32" },
+  { name: "charterDeadline", type: "uint256" }, { name: "charterSig", type: "bytes" },
   { name: "nonce", type: "uint256" }, { name: "deadline", type: "uint256" } ] };
 const account = "0x00000000000000000000000000000000000000a1";
 const value = {
   roundId: ethers.id("round-1"), account, roleId: ethers.id("sai.role.worker"), termsHash: ethers.id("terms v1"),
   dataHash: ethers.id("application"), actionRoot: ethers.id("review:internal"), bid: 3n, groupId: ethers.ZeroHash,
-  groupSize: 0, expiresAt: 1800432000n, revocable: true, charterHash: ethers.id("charter v1"), nonce: 0n, deadline: 1800003600n,
+  groupSize: 0, expiresAt: 1800432000n, revocable: true, charterHash: ethers.id("charter v1"),
+  // a carried charter acceptance: any byte string is bound, hashed as EIP-712 prescribes for `bytes`
+  charterDeadline: 1802592000n, charterSig: ethers.concat([ethers.id("charter sig r"), ethers.id("charter sig s"), "0x1b"]),
+  nonce: 0n, deadline: 1800003600n,
 };
 const digest = ethers.TypedDataEncoder.hash(domain, types, value);
 fs.writeFileSync(path.join(OUT, "assent-digest.json"), JSON.stringify({

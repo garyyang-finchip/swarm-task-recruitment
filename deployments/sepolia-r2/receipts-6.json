@@ -1,0 +1,25 @@
+{
+  "receipts": [
+    {
+      "label": "B: select rv2 DELIVERABLE",
+      "transactionHash": "0xf5b11ea66de377b4483555e9f48a9aa2577588f7d77f99ec8150ce2155380fe0",
+      "status": 1,
+      "gasUsed": 172139,
+      "blockNumber": 12295205,
+      "blockTimestamp": 1796730228,
+      "contractAddress": null,
+      "effectiveGasPrice": "0x6a8d6a4",
+      "logs": [
+        {
+          "address": "0x51592eba5fdb535b50dabd59ff9fd957c9ff8292",
+          "topics": [
+            "0xd55b4eb20f415a2abdbf14636d7846b4e62ef9ad9ce4e49fd6b9afcff499e2af",
+            "0xbaa3493063faa90c6167edde2769212852b31df649393e9017ea6aca693621ae",
+            "0x2c73f068a0f797c2f6794b42fd5b96bf15760557f60b95fd28bfb4a055126b3e"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000000004ff740d035fe609efe60748e43ebbf68c80137a55d86641183fcd9ad14381bdb20000000000000000000000009775b9739302a7591bfa57dbc047706624afc780"
+        }
+      ]
+    }
+  ]
+}

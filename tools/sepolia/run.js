@@ -3,7 +3,9 @@
 //
 // Deploys the reference contracts and executes cases A, B, C and D against the LIVE swarm registry
 // (Swarm AI Framework reference deployment), the LIVE token-bound task tender kernel and the LIVE
-// collective-decision registries on Sepolia. Two modes, one step list:
+// collective-decision registries on Sepolia, then (segment R2) the two revision-2 refusals: a
+// third-party deposit in a bonded round and a relayed assent with a substituted charter signature.
+// Two modes, one step list:
 //
 //   direct  — an RPC the process can reach (a local anvil for rehearsal):
 //             node tools/sepolia/run.js direct --rpc http://127.0.0.1:8545 --keys keys.json --env env.json --fixtures
@@ -15,7 +17,7 @@
 //             node tools/sepolia/run.js relay ingest --state state.json --keys keys.json --env env.json --receipts receipts-N.json
 //
 // Keys and state files hold private keys and are never committed. What the run derives (addresses,
-// ids, hashes, reads) is written to --out (default deployments/sepolia).
+// ids, hashes, reads) is written to --out (default deployments/sepolia; the revision-2 run used deployments/sepolia-r2).
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -71,6 +73,7 @@ const A = {
   SwarmPlacementAdapter: artifact("SwarmPlacementAdapter.sol", "SwarmPlacementAdapter"),
   TaskTenderSource: artifact("TaskTenderSource.sol", "TaskTenderSource"),
   AscendingBidSelection: artifact("AscendingBidSelection.sol", "AscendingBidSelection"),
+  NativeBondModule: artifact("NativeBondModule.sol", "NativeBondModule"),
   SwarmDecisionAdapter: artifact("SwarmDecisionAdapter.sol", "SwarmDecisionAdapter"),
   SwarmRegistry: artifact("SwarmRegistry.sol", "SwarmRegistry"),
   SpecValidator: artifact("SpecValidator.sol", "SpecValidator"),
@@ -123,7 +126,7 @@ function assentSig(wallet, registry, a, nonce, deadline) {
   const domain = { name: "STR", version: "1", chainId: CHAIN_ID, verifyingContract: registry };
   const types = { Assent: [{ name: "roundId", type: "bytes32" }, { name: "account", type: "address" }, { name: "roleId", type: "bytes32" }, { name: "termsHash", type: "bytes32" }, { name: "dataHash", type: "bytes32" },
     { name: "actionRoot", type: "bytes32" }, { name: "bid", type: "uint256" }, { name: "groupId", type: "bytes32" }, { name: "groupSize", type: "uint16" }, { name: "expiresAt", type: "uint64" }, { name: "revocable", type: "bool" },
-    { name: "charterHash", type: "bytes32" }, { name: "nonce", type: "uint256" }, { name: "deadline", type: "uint256" }] };
+    { name: "charterHash", type: "bytes32" }, { name: "charterDeadline", type: "uint256" }, { name: "charterSig", type: "bytes" }, { name: "nonce", type: "uint256" }, { name: "deadline", type: "uint256" }] };
   return wallet.signingKey.sign(ethers.TypedDataEncoder.hash(domain, types, { ...a, account: wallet.address, nonce, deadline })).serialized;
 }
 
@@ -133,7 +136,7 @@ function need(st, key) { if (st[key] === undefined) throw new NeedValue(key); re
 
 function steps(ctx, st, keys) {
   const D = keys.deployer.address, coord = keys.coord.address, rival = keys.rival.address;
-  const w = { w1: keys.w1, w2: keys.w2, w3: keys.w3, c1: keys.c1, c2: keys.c2, c3: keys.c3, rv: keys.rv, rv2: keys.rv2 };
+  const w = { w1: keys.w1, w2: keys.w2, w3: keys.w3, c1: keys.c1, c2: keys.c2, c3: keys.c3, rv: keys.rv, rv2: keys.rv2, b1: keys.b1 };
   const list = [];
   const push = (s) => list.push(s);
   const call = (label, from, to, iface, fn, args, gas, extra) => push({ label, from, gas, to: () => (typeof to === "function" ? to() : to),
@@ -304,6 +307,36 @@ function steps(ctx, st, keys) {
   read("C4: authorizedFor(R, publish:signoff) still false", str, I.RecruitmentRegistry, "authorizedFor", () => [need(st, "pR"), ACT.publish, []], (d) => ({ authorized: d[0], termsVersion: Number(d[1]), charterCurrent: d[2] }));
   call("C: closeRound 1", "coord", str, I.RecruitmentRegistry, "closeRound", () => [need(st, "roundC1")], 200_000n);
   read("C: round 1", str, I.RecruitmentRegistry, "getRound", () => [need(st, "roundC1")], (d) => ({ state: Number(d[0].state), outcome: Number(d[0].outcome), delivered: Number(d[0].deliveredCount) }));
+
+  // ================================================================ R2: the two revision-2 fixes, on chain
+  // A bonded worker round on call A. The rival tries the pre-emption of revision 1 (a 1-wei deposit for
+  // the candidate's placement, then reclaimed): its deposit can only land on its own placement id. The
+  // rival then relays the candidate's signed assent with a substituted charter signature: refused, nonce
+  // untouched. The genuine relay goes through and the delivery locks the candidate's own deposit.
+  const BOND = ethers.parseEther("0.001");
+  const bond = () => need(st, "NativeBondModule");
+  const rA5 = () => need(st, "roundA5");
+  const garbageCharterSig = ethers.concat([id("str-evidence substituted charter sig r"), id("str-evidence substituted charter sig s"), "0x1b"]);
+  push({ label: "NativeBondModule", from: "deployer", to: null, gas: 1_500_000n, data: () => A.NativeBondModule.bytecode.object + I.NativeBondModule.encodeDeploy([str(), D, D, BOND, 3600n, [id("breach: disclosed confidential data")]]).slice(2), after: (r, s) => { s.NativeBondModule = r.contractAddress; } });
+  push({ label: "fund b1", from: "deployer", gas: 21_000n, to: () => w.b1.address, data: () => "0x", value: ethers.parseEther("0.005") });
+  call("R2: openRound 5 (bonded worker round)", "coord", str, I.RecruitmentRegistry, "openRound", () => [need(st, "callA"), roundInput({ bond: bond(), roles: [{ roleId: ROLE.worker, min: 1, max: 1 }] })], 600_000n, { after: (r, s) => { s.roundA5 = roundIdOf(s.callA, 5); } });
+  call("R2: rival deposits 1 wei in the bonded round", "rival", bond, I.NativeBondModule, "deposit", () => [rA5()], 150_000n, { value: 1n });
+  read("R2: deposit record of b1's placement (empty)", bond, I.NativeBondModule, "depositorOf", () => [placementIdOf(rA5(), w.b1.address)], (d) => d[0]);
+  read("R2: deposit record of the rival's own placement", bond, I.NativeBondModule, "depositorOf", () => [placementIdOf(rA5(), rival)], (d) => d[0]);
+  call("R2: rival reclaims", "rival", bond, I.NativeBondModule, "reclaim", () => [placementIdOf(rA5(), rival)], 150_000n);
+  read("R2: deposit record of the rival's placement after reclaim (cleared)", bond, I.NativeBondModule, "depositorOf", () => [placementIdOf(rA5(), rival)], (d) => d[0]);
+  call("R2: b1 deposits the bond", "b1", bond, I.NativeBondModule, "deposit", () => [rA5()], 150_000n, { value: BOND });
+  push({ label: "R2: rival relays b1's assent with a substituted charter signature (refused)", from: "rival", gas: 900_000n, to: () => str(), expectRevert: "STR_BadSignature",
+    data: () => encodeAssent(w.b1, rA5(), ROLE.worker, ROOT_REVIEW, 0n, { swarmId: need(st, "swarmA"), charterHash0: H.charterA, substituteCharterSig: garbageCharterSig }, "R2: assent b1", { nonce: 0 }) });
+  read("R2: b1 assent nonce after the refused relay (unchanged)", str, I.RecruitmentRegistry, "nonces", () => [w.b1.address], (d) => Number(d[0]));
+  assentStep("R2: assent b1 (relayed with its own charter signature)", w.b1, (env) => encodeAssent(w.b1, rA5(), ROLE.worker, ROOT_REVIEW, 0n, { swarmId: need(st, "swarmA"), charterHash0: H.charterA }, "R2: assent b1", env), (r, s) => { s.pb1 = placementIdOf(rA5(), w.b1.address); });
+  read("R2: b1 assent nonce after the genuine relay", str, I.RecruitmentRegistry, "nonces", () => [w.b1.address], (d) => Number(d[0]));
+  select("R2: select b1 DELIVERABLE", rA5, () => [need(st, "pb1")], [SEL.DELIVERABLE], "coord's list R2");
+  call("R2: deliver b1 (locks b1's own deposit)", "deployer", str, I.RecruitmentRegistry, "deliver", () => [need(st, "pb1")], 900_000n);
+  read("R2: bond locked for b1", bond, I.NativeBondModule, "lockedOf", () => [need(st, "pb1")], (d) => d[0].toString());
+  read("R2: b1 member status (ACTIVE)", SR, I.SwarmRegistry, "memberStatus", () => [need(st, "swarmA"), w.b1.address], (d) => ({ status: Number(d[0]), exitReason: Number(d[1]) }));
+  read("R2: b1 receipt", str, I.RecruitmentRegistry, "getPlacement", () => [need(st, "pb1")], (d) => ({ state: Number(d[0].state), kind: Number(d[0].kind), method: Number(d[0].method), seatEpoch: d[0].seatEpoch.toString() }));
+  call("R2: closeRound 5", "coord", str, I.RecruitmentRegistry, "closeRound", () => [rA5()], 200_000n);
   return list;
 
   // ---- helpers bound to this run
@@ -319,6 +352,7 @@ function steps(ctx, st, keys) {
       charterHash: ZERO32, charterDeadline: 0n, charterSig: "0x" };
     if (!o.noCharter) { inp.charterHash = o.charterHash0; inp.charterDeadline = deadline; inp.charterSig = joinSig(wallet, SR(), o.swarmId, roleId, o.charterHash0, 0n, 0, deadline); }
     const sig = assentSig(wallet, str(), inp, BigInt(env.nonce), deadline);
+    if (o.substituteCharterSig) inp.charterSig = o.substituteCharterSig;   // R2: what a front-runner would send under the same signature
     return I.RecruitmentRegistry.encodeFunctionData("assentBySig", [inp, wallet.address, deadline, sig]);
   }
 }
@@ -329,7 +363,7 @@ function loadKeys(file) {
   for (const [k, pk] of Object.entries(raw)) keys[k] = new ethers.Wallet(pk);
   return keys;
 }
-const errIface = new ethers.Interface([...A.RecruitmentRegistry.abi, ...A.PlacementLib.abi, ...A.SwarmPlacementAdapter.abi, ...A.SwarmRegistry.abi, ...A.TaskToken.abi].filter((x) => x.type === "error"));
+const errIface = new ethers.Interface([...A.RecruitmentRegistry.abi, ...A.PlacementLib.abi, ...A.SwarmPlacementAdapter.abi, ...A.SwarmRegistry.abi, ...A.TaskToken.abi, ...A.NativeBondModule.abi].filter((x) => x.type === "error"));
 function reasonOf(data) {
   if (!data || data === "0x") return "";
   try { const e = errIface.parseError(data); return e ? e.name : data.slice(0, 10); } catch { try { return ethers.AbiCoder.defaultAbiCoder().decode(["string"], "0x" + data.slice(10))[0]; } catch { return data.slice(0, 10); } }
@@ -414,6 +448,7 @@ async function relayPlan() {
     if (s.label.startsWith("B3c: openRound 3")) st.roundA3 = roundIdOf(st.callA, 3);
     if (s.label.startsWith("D: openRound 4")) st.roundA4 = roundIdOf(st.callA, 4);
     if (s.label.startsWith("C: openRound 1")) st.roundC1 = roundIdOf(st.callC, 1);
+    if (s.label.startsWith("R2: openRound 5")) st.roundA5 = roundIdOf(st.callA, 5);
   }
   st.batches += 1;
   const file = path.join(OUT, `batch-${st.batches}.json`);

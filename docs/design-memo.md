@@ -1,4 +1,4 @@
-# Design memo — ERC-8536 Swarm Task Recruitment (revision 1)
+# Design memo — ERC-8536 Swarm Task Recruitment (revision 2)
 
 A record of the decisions behind the first package, in the order they were settled. The proposal text (`ERCS/erc-8536.md`) states the rules; this memo states why each rule took the form it did and what was rejected. Section numbers refer to the proposal.
 
@@ -56,9 +56,15 @@ A ranking claims to cover all eligible applications, so it is computed over a se
 
 The registry holds no value. `IBondModule.lock/release/lockedOf` is called by the kernel, and the module is the authority on amounts, breach kinds and objection windows (`NativeBondModule` is the example). Selection by module must be recomputable; selection by address must be attributable to the party the round named.
 
+Deposits are outside the interface, but how a module takes them matters to the kernel: placement ids are computable by anyone, so a module that keyed deposits by placement id and let any account open one would let a third party hold a placement's deposit record and make every later lock fail. Since revision 2 the ERC requires that only the placement's own account can deposit for it and that a reclaim leaves no record behind; `NativeBondModule.deposit(roundId)` derives the placement id from the round and the caller.
+
+## 12a. A signed assent covers every field it carries
+
+A relayed assent is a transaction anyone can submit first. Revision 1 signed the carried charter hash but not the charter deadline and signature stored beside it, so a front-runner could submit the same signature with substituted charter data, spend the account's nonce and leave an assent whose delivery could never complete. Since revision 2 the EIP-712 `Assent` type covers every field of `AssentInput`, `charterSig` as `bytes` (hashed, as EIP-712 prescribes for dynamic types); the rule the ERC states is the general one — a field the relayer can change must be a field the signer signed.
+
 ## 13. Toolchain and the Sepolia run
 
-- solc 0.8.24, via-IR, optimizer runs 1; the registry delegates to `PlacementLib` to stay under EIP-170 (21,861 B runtime).
+- solc 0.8.24, via-IR, optimizer runs 1; the registry delegates to `PlacementLib` to stay under EIP-170 (21,952 B runtime).
 - Interface identifiers are verified with an independent ABI coder (`tools/vectors.js`), as are the EIP-712 assent digest and the action-root vectors.
 - The evidence run (`tools/sepolia/run.js`) is the same step list as the rehearsal on a local node; on Sepolia it ran under the Glamsterdam fork, whose state-creation repricing (EIP-8037) multiplies deployment and fresh-storage gas by several times. Gas limits were set to twelve times the rehearsal usage; `docs/sepolia-evidence.md` records the ratio per transaction.
 - The relay signs offline and broadcasts from a browser; windows are relative to each batch's plan time, so a slow relay cannot let an offer expire before it is recorded.

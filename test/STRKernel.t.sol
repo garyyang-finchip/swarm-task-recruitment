@@ -185,6 +185,90 @@ contract STRKernel is STRBase {
         str.assentBySig(a, w1, deadline, sig);
     }
 
+    /// A relayer cannot swap the carried charter acceptance under a signed assent: the assent digest
+    /// binds `charterDeadline` and `charterSig`, so a substituted value fails the signature check
+    /// and does not consume the account's nonce; the account's own relay still goes through.
+    function test_assentBySigWithWrongCharterSigRefused() public {
+        T.RoundInput memory ri = roundInput(T.Intake.ROLLING, T.SelectorKind.ADDRESS, coord, 0);
+        vm.prank(coord);
+        bytes32 r = str.openRound(callId, ri);
+        T.AssentInput memory a = baseAssent(r, ROLE_WORKER, leaf(ACT_REVIEW), 0);
+        a.charterHash = swarms.getSwarm(swarmId).charterHash;
+        a.charterDeadline = vm.getBlockTimestamp() + 30 * DAY;
+        a.charterSig = signJoin(swarmId, w1, w1Key, ROLE_WORKER, a.charterHash, a.charterDeadline);
+        uint256 deadline = vm.getBlockTimestamp() + HOUR;
+        (uint8 v, bytes32 rs, bytes32 ss) = vm.sign(w1Key, str.assentDigest(a, w1, deadline));
+        bytes memory sig = abi.encodePacked(rs, ss, v);
+        // a front-runner keeps the account's signature but substitutes the charter signature
+        T.AssentInput memory forged = abi.decode(abi.encode(a), (T.AssentInput));   // a copy, not an alias
+        forged.charterSig = abi.encodePacked(keccak256("garbage r"), keccak256("garbage s"), uint8(27));
+        vm.prank(stranger);
+        vm.expectRevert(STR_BadSignature.selector);
+        str.assentBySig(forged, w1, deadline, sig);
+        // ... or the charter deadline
+        forged = abi.decode(abi.encode(a), (T.AssentInput));
+        forged.charterDeadline = a.charterDeadline + 1;
+        vm.prank(stranger);
+        vm.expectRevert(STR_BadSignature.selector);
+        str.assentBySig(forged, w1, deadline, sig);
+        assertEq(str.nonces(w1), 0);
+        // the genuine relay is still open and carries the account's own charter signature
+        vm.prank(stranger);
+        bytes32 p = str.assentBySig(a, w1, deadline, sig);
+        assertEq(str.nonces(w1), 1);
+        (bytes32 ch, uint256 cd, bytes memory cs) = str.charterSigOf(p);
+        assertEq(ch, a.charterHash);
+        assertEq(cd, a.charterDeadline);
+        assertEq(keccak256(cs), keccak256(a.charterSig));
+        selectOne(r, p, T.Selection.DELIVERABLE, keccak256("list"));
+        str.deliver(p);
+        assertEq(uint8(status(swarmId, w1)), uint8(SAI.MemberStatus.ACTIVE));
+    }
+
+    /// No other account can deposit for a placement: the module derives the placement id from the
+    /// round and the caller. A stranger's deposit lands on the stranger's own placement id and
+    /// leaves the candidate's untouched; a reclaim clears the deposit record entirely, so a later
+    /// deposit by the candidate is accepted and the delivery locks it.
+    function test_depositByThirdPartyRefused() public {
+        NativeBondModule bond = new NativeBondModule(address(str), judge, publisher, 0.1 ether, DAY, new bytes32[](0));
+        T.RoundInput memory ri = roundInput(T.Intake.ROLLING, T.SelectorKind.ADDRESS, coord, 0);
+        ri.bond = address(bond);
+        vm.prank(coord);
+        bytes32 r = str.openRound(callId, ri);
+        bytes32 pw1 = str.placementIdOf(r, w1);
+        // the pre-emption of revision 1: a 1-wei deposit by someone else, then reclaimed
+        vm.deal(stranger, 1 ether);
+        vm.prank(stranger);
+        bytes32 ps = bond.deposit{value: 1}(r);
+        assertEq(ps, str.placementIdOf(r, stranger));
+        assertTrue(ps != pw1);
+        assertEq(bond.depositorOf(pw1), address(0));
+        assertEq(bond.depositOf(pw1), 0);
+        vm.prank(stranger);
+        bond.reclaim(ps);
+        assertEq(bond.depositorOf(ps), address(0));
+        assertEq(bond.depositOf(ps), 0);
+        // the stranger cannot reclaim what the candidate deposits
+        vm.deal(w1, 1 ether);
+        vm.prank(w1);
+        bond.deposit{value: 0.1 ether}(r);
+        vm.prank(stranger);
+        vm.expectRevert(NativeBondModule.NBM_NotDepositor.selector);
+        bond.reclaim(pw1);
+        // the candidate's own reclaim clears its record too, and a fresh deposit is accepted
+        vm.prank(w1);
+        bond.reclaim(pw1);
+        assertEq(bond.depositorOf(pw1), address(0));
+        vm.prank(w1);
+        assertEq(bond.deposit{value: 0.1 ether}(r), pw1);
+        bytes32 p = assentSigned(r, w1, w1Key, ROLE_WORKER, leaf(ACT_REVIEW), 0, swarmId);
+        assertEq(p, pw1);
+        selectOne(r, p, T.Selection.DELIVERABLE, keccak256("list"));
+        str.deliver(p);
+        assertEq(bond.lockedOf(p), 0.1 ether);
+        assertEq(uint8(status(swarmId, w1)), uint8(SAI.MemberStatus.ACTIVE));
+    }
+
     function test_bondModule_lockReleaseSlash() public {
         bytes32[] memory kinds = new bytes32[](1); kinds[0] = keccak256("breach: disclosed confidential data");
         NativeBondModule bond = new NativeBondModule(address(str), judge, publisher, 0.1 ether, DAY, kinds);
@@ -200,7 +284,7 @@ contract STRKernel is STRBase {
         assertEq(uint8(status(swarmId, w1)), uint8(SAI.MemberStatus.NONE));
         vm.deal(w1, 1 ether);
         vm.prank(w1);
-        bond.deposit{value: 0.1 ether}(p);
+        bond.deposit{value: 0.1 ether}(r);
         str.deliver(p);
         assertEq(bond.lockedOf(p), 0.1 ether);
         vm.prank(w1);
@@ -233,7 +317,7 @@ contract STRKernel is STRBase {
         selectOne(r, p, T.Selection.DELIVERABLE, keccak256("list"));
         vm.deal(w1, 1 ether);
         vm.prank(w1);
-        bond.deposit{value: 0.1 ether}(p);
+        bond.deposit{value: 0.1 ether}(r);
         str.deliver(p);
         vm.prank(coord);
         str.retireCall(callId);

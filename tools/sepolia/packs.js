@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes the swarm packs that the Case A and Case C charter URIs of the Sepolia run point to:
-//   node tools/sepolia/packs.js --state deployments/sepolia/state.json --keys deployments/sepolia/keys.json --env deployments/sepolia/env.json
+//   node tools/sepolia/packs.js --state deployments/sepolia-r2/state.json --keys deployments/sepolia-r2/keys.json --env deployments/sepolia-r2/env.json --dir deployments/sepolia-r2 --revision 2
 // The packs follow the ERC-8447 swarm-pack shape and carry the ERC-8536 recruitment extension (x-recruitment).
 // The charter hashes of the evidence run are labels hashed with keccak256 (see tools/sepolia/run.js), recorded here verbatim.
 "use strict";
@@ -14,6 +14,8 @@ const opt = (name, dflt) => { const i = argv.indexOf("--" + name); return i >= 0
 const st = JSON.parse(fs.readFileSync(opt("state"), "utf8"));
 const keys = JSON.parse(fs.readFileSync(opt("keys"), "utf8"));
 const env = JSON.parse(fs.readFileSync(opt("env"), "utf8"));
+const DIR = opt("dir", "deployments/sepolia");
+const REVISION = opt("revision", "1");
 const id = (s) => ethers.id(s);
 const A = Object.fromEntries(Object.entries(keys).map(([k, pk]) => [k, new ethers.Wallet(pk.privateKey || pk).address]));
 const CHAIN = 11155111;
@@ -26,7 +28,7 @@ const obligation = { chainId: CHAIN, target: st.TaskToken, id: String(st.tokenId
 
 const recruitment = (o) => ({
   "x-recruitment": {
-    standard: "ERC-8536 (Swarm Task Recruitment), revision 1",
+    standard: "ERC-8536 (Swarm Task Recruitment), revision " + REVISION,
     registry: st.RecruitmentRegistry,
     sink: st.SwarmPlacementAdapter,
     obligationSource: st.TaskTenderSource,
@@ -47,7 +49,7 @@ function packA() {
     charter: { hash: id("str-evidence charter A v1"), hashOf: "keccak256(\"str-evidence charter A v1\")", description: "Evidence-run charter: the swarm delivers the fulfilment of the bound task; workers own one track each, the reviewer signs off internal review; data access per the recruitment action set." },
     objective: { kind: "TERMINAL", objectiveHash: id("str-evidence objective A"), goal: "Deliver the accepted fulfilment of the bound ERC-8414 task (Sepolia evidence run of Swarm Task Recruitment, Case A).",
       acceptance: { kind: "obligation", obligation }, successCriteria: ["A submission citing the task's current version is accepted by the task's acceptance authority"] },
-    commitment: { hash: id("str-evidence commitment A v1"), allocation: [{ phase: "phase", rule: "role-weighted", params: { worker: 80, reviewer: 20 } }], costs: ["No bond is required in Case A"], liabilities: ["A seat left before conclusion earns nothing"],
+    commitment: { hash: id("str-evidence commitment A v1"), allocation: [{ phase: "phase", rule: "role-weighted", params: { worker: 80, reviewer: 20 } }], costs: st.roundA5 ? ["No bond in rounds 1 to 4; round 5 requires a deposit of 0.001 ETH in the round's bond module, made by the placement's own account and locked at delivery"] : ["No bond is required in Case A"], liabilities: ["A seat left before conclusion earns nothing"],
       dataAccess: ["Workers delivered with data:read-raw receive the raw corpus", "The reviewer receives every track's result bundle"], externalActions: ["The coordinator submits the fulfilment to the bound task"] },
     mode: { phases: [{ name: "phase", payoff: "sai.payoff.shared", topology: "sai.topology.partitioned", coordination: "sai.coordination.leader", boundary: "GATED", admission: "RECRUIT", inputWindow: 0,
       description: "One phase. The coordinator leads; seats are filled only through the recruitment registry (GATED boundary, ADMIT held by the sink)." }] },
@@ -60,7 +62,8 @@ function packA() {
       rounds: { 1: { roundId: st.roundA1, intake: "BATCH", selector: "MODULE (AscendingBidSelection)", poolRoot: st.poolRootA1, termsHash: id("str-evidence terms v1") },
         2: { roundId: st.roundA2, intake: "ROLLING", purpose: "substitution of the reviewer after a standing lapse" },
         3: { roundId: st.roundA3, intake: "ROLLING", purpose: "backfill after worker 2 left" },
-        4: { roundId: st.roundA4, intake: "ROLLING", termsHash: id("str-evidence terms v2 (work package 2)"), purpose: "work package 2; INCUMBENT receipt for a seated member" } } }),
+        4: { roundId: st.roundA4, intake: "ROLLING", termsHash: id("str-evidence terms v2 (work package 2)"), purpose: "work package 2; INCUMBENT receipt for a seated member" },
+        ...(st.roundA5 ? { 5: { roundId: st.roundA5, intake: "ROLLING", bond: st.NativeBondModule, purpose: "bonded worker round (revision 2): own-account deposit, relayed assent with the charter fields signed" } } : {}) } }),
   };
 }
 
@@ -71,7 +74,7 @@ function packC(v2) {
   return {
     version: 1,
     specHash: null,
-    prev: v2 ? "deployments/sepolia/case-c/swarm-pack.json" : undefined,
+    prev: v2 ? DIR + "/case-c/swarm-pack.json" : undefined,
     origin: origin(st.tokenId),
     charter,
     objective: { kind: "TERMINAL", objectiveHash: id("str-evidence objective C"), goal: "Deliver the accepted fulfilment of the bound ERC-8414 task (Sepolia evidence run of Swarm Task Recruitment, Case C: charter amendment through the council).",
@@ -92,6 +95,6 @@ function packC(v2) {
 }
 
 const write = (rel, obj) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(obj, null, 2) + "\n"); console.log("wrote", rel); };
-write("deployments/sepolia/case-a/swarm-pack.json", packA());
-write("deployments/sepolia/case-c/swarm-pack.json", packC(false));
-write("deployments/sepolia/case-c/swarm-pack-v2.json", packC(true));
+write(DIR + "/case-a/swarm-pack.json", packA());
+write(DIR + "/case-c/swarm-pack.json", packC(false));
+write(DIR + "/case-c/swarm-pack-v2.json", packC(true));

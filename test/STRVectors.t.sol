@@ -28,6 +28,8 @@ contract STRVectors is Test {
         a.expiresAt = uint64(vm.parseJsonUint(j, ".value.expiresAt"));
         a.revocable = vm.parseJsonBool(j, ".value.revocable");
         a.charterHash = vm.parseJsonBytes32(j, ".value.charterHash");
+        a.charterDeadline = vm.parseJsonUint(j, ".value.charterDeadline");
+        a.charterSig = vm.parseJsonBytes(j, ".value.charterSig");
         address account = vm.parseJsonAddress(j, ".value.account");
         uint256 deadline = vm.parseJsonUint(j, ".value.deadline");
         assertEq(reg.assentDigest(a, account, deadline), vm.parseJsonBytes32(j, ".digest"));

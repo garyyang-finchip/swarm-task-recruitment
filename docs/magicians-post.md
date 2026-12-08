@@ -2,7 +2,7 @@
 
 Category: ERCs. Title at posting: **[Draft ERC] Swarm Task Recruitment — calls, rounds, assents and placement receipts that bind a task version to the seats of a swarm**; retitled **ERC-8536: Swarm Task Recruitment** after the number assignment.
 
-Posted 2026-12-05 as Ethereum Magicians topic 30609 (`https://ethereum-magicians.org/t/erc-8536-swarm-task-recruitment/30609`), which is the ERC's `discussions-to`. The text below is the first post as it stands, with the pull request link and the draft-text link to the renamed file.
+Posted 2026-12-05 as Ethereum Magicians topic 30609 (`https://ethereum-magicians.org/t/erc-8536-swarm-task-recruitment/30609`), which is the ERC's `discussions-to`. The text below is the first post as of revision 2 (2026-12-08), with the pull request link and the draft-text link to the renamed file; only the section *Reference implementation and evidence* changed from revision 1.
 
 ---
 
@@ -32,9 +32,11 @@ ethereum/ERCs pull request: https://github.com/ethereum/ERCs/pull/2305
 
 ## Reference implementation and evidence
 
-Non-upgradeable registry (21,861 B runtime) with one external logic library, a swarm-registry sink adapter, a task-tender source, a selection module, a screening module and a native bond module. 31 Foundry tests covering the four end-to-end cases — native path with batch selection and expiry, supervision and replacement, objective change through an ERC-8436 council, incumbent — run against the vendored ERC-8447 registry, ERC-8414 kernel and ERC-8436 registries. Interface identifiers, the EIP-712 assent digest and the action-root vectors are re-derived with an independent coder.
+Revision 2 (reference v0.2.0): only the placement's own account can deposit for a placement and a reclaim clears the deposit record, and the EIP-712 `Assent` type covers every field of the assent input, the carried charter deadline and signature included (see the reply on the two findings below).
 
-Deployed on Sepolia on 2026-12-04 against the **live** ERC-8447 registry (`0x2C1065a0a892619c1c4288abaf319326C303a1bc`), the live ERC-8436 registry and the live ERC-8414 task token; all four cases executed with the expected refusals (`STR_NotPublisher`, `STR_MandateNotHeld`, `STR_OfferExpired`, `SPA_PreviousNotSeated`). Recruitment registry: `0x4CE863b29b5ff467BE3A2008774c275d711A5604`; sink adapter: `0xfbb7637E23e7570B68049FF23cb82DB555890B56`. The record with every transaction, read and gas ratio under the Glamsterdam fork: `docs/sepolia-evidence.md`.
+Non-upgradeable registry (21,952 B runtime) with one external logic library, a swarm-registry sink adapter, a task-tender source, a selection module, a screening module and a native bond module. 33 Foundry tests covering the four end-to-end cases — native path with batch selection and expiry, supervision and replacement, objective change through an ERC-8436 council, incumbent — run against the vendored ERC-8447 registry, ERC-8414 kernel and ERC-8436 registries, with kernel tests that include both revision-2 refusals. Interface identifiers, the EIP-712 assent digest and the action-root vectors are re-derived with an independent coder.
+
+Revision 2 deployed on Sepolia on 2026-12-08 against the **live** ERC-8447 registry (`0x2C1065a0a892619c1c4288abaf319326C303a1bc`), the live ERC-8436 registry and the live ERC-8414 task token; all four cases executed with the expected refusals (`STR_NotPublisher`, `STR_MandateNotHeld`, `STR_OfferExpired`, `SPA_PreviousNotSeated`), then a bonded round in which a third party's deposit lands on its own placement and clears on reclaim, and a relayed assent with a substituted charter signature is refused (`STR_BadSignature`) with the signer's nonce untouched. Recruitment registry: `0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292`; sink adapter: `0x73ba056ED973FE086380b45ce6CdbA8f3Cc65aD0`; bond module: `0x3C30c87D03487241CcC12384Af5f4E471fFa1477`. The record with every transaction, read and gas ratio under the Glamsterdam fork: `docs/sepolia-evidence.md` (revision 1: `docs/sepolia-evidence-r1.md`).
 
 ## Questions for the thread
 

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "specHash": null,
+  "origin": {
+    "kind": "sai.origin.task",
+    "ref": "0x0000000000000000000000000000000000000000000000000000000000000037",
+    "description": "Formed by the coordinator to fulfil the ERC-8414 task below; ref = the task token id (left-padded to 32 bytes), as the registry call recorded it"
+  },
+  "charter": {
+    "hash": "0xc2c68488218e297a39e2a82be2b25feec711eab5867d1b94de5212c8bbf4b291",
+    "hashOf": "keccak256(\"str-evidence charter C v1\")",
+    "description": "Evidence-run charter (version 1): internal review only; no public report."
+  },
+  "objective": {
+    "kind": "TERMINAL",
+    "objectiveHash": "0x2eeb1c33a235623e9e16aab5199c1ce4f81aa5acbe3daffcbde1098181110add",
+    "goal": "Deliver the accepted fulfilment of the bound ERC-8414 task (Sepolia evidence run of Swarm Task Recruitment, Case C: charter amendment through the council).",
+    "acceptance": {
+      "kind": "obligation",
+      "obligation": {
+        "chainId": 11155111,
+        "target": "0xA62059A498E40C4Ae4aF926E2B00C1Ff122bDdb7",
+        "id": "55",
+        "taskHash": "0x7f88af9c5949dac2096630a39e7b04d1bd6f285ac1ee2041f0cdde82cc06685e"
+      }
+    }
+  },
+  "commitment": {
+    "hash": "0x180eb451f2a14f07a922d02bdd126d546082a5d759e11e56b25368e24771d12c",
+    "allocation": [
+      {
+        "phase": "phase",
+        "rule": "role-weighted",
+        "params": {
+          "verifier": 30,
+          "worker": 50,
+          "reviewer": 20
+        }
+      }
+    ],
+    "costs": [
+      "No bond is required in Case C"
+    ],
+    "externalActions": [
+      "Internal review only"
+    ]
+  },
+  "mode": {
+    "phases": [
+      {
+        "name": "phase",
+        "payoff": "sai.payoff.shared",
+        "topology": "sai.topology.partitioned",
+        "coordination": "sai.coordination.collective",
+        "boundary": "GATED",
+        "admission": "RECRUIT",
+        "inputWindow": 0,
+        "description": "One phase, collective coordination. AMEND is held by the ERC-8436 council (the ERC-8447 reference decision adapter, 2 of 3); seats are filled only through the recruitment registry."
+      }
+    ]
+  },
+  "roles": [
+    {
+      "roleId": "0x5e56c6e5653691ad60be29b0daa2b1da03e2626066088adb40cb89caf733d8d0",
+      "name": "sai.role.verifier",
+      "min": 3,
+      "max": 3,
+      "description": "Council of three; votes AMEND through the decision adapter"
+    },
+    {
+      "roleId": "0x0e3a19745aa9b7079f93a3673c0bba2e976f355a1a9469cbe536fcb9df620fc1",
+      "name": "sai.role.worker",
+      "min": 1,
+      "max": 0,
+      "description": "Q: review + raw data"
+    },
+    {
+      "roleId": "0x4d6df248c346f8e44caed1ae0425fc572afe51cc97c22054d85a5a492e3be35b",
+      "name": "sai.role.reviewer",
+      "min": 1,
+      "max": 1,
+      "description": "R: internal review only; after the amendment R's receipt reads charterCurrent = false until R reaffirms"
+    }
+  ],
+  "decisionPoints": {
+    "ADMIT": {
+      "kind": "ADDRESS",
+      "target": "0x73ba056ED973FE086380b45ce6CdbA8f3Cc65aD0",
+      "description": "the recruitment sink"
+    },
+    "AMEND": {
+      "kind": "ADDRESS",
+      "target": "0x5235E5105689C754A24255eE239cca6dAB3dab2b",
+      "description": "the council (ERC-8436 issue 0xa150407e0f38f92436823fee833d6bb0c94c1a2c6f70b0792c8aea6a7ac7051f)"
+    },
+    "others": {
+      "kind": "ADDRESS",
+      "target": "0x9775b9739302A7591bfa57DBC047706624afc780"
+    }
+  },
+  "x-recruitment": {
+    "standard": "ERC-8536 (Swarm Task Recruitment), revision 2",
+    "registry": "0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292",
+    "sink": "0x73ba056ED973FE086380b45ce6CdbA8f3Cc65aD0",
+    "obligationSource": "0x0468884F369cD2392ee924af569e383907DcA2E3",
+    "task": {
+      "chainId": 11155111,
+      "target": "0xA62059A498E40C4Ae4aF926E2B00C1Ff122bDdb7",
+      "id": "55",
+      "taskHash": "0x7f88af9c5949dac2096630a39e7b04d1bd6f285ac1ee2041f0cdde82cc06685e"
+    },
+    "callId": "0x814625181f099e98b6eee69cd3b8128463e52f862e5ca0542bb639b3275a11ed",
+    "rounds": {
+      "1": {
+        "roundId": "0xeb862c924686c3a244eeafccf2aa77df27ee616284dacbe8726d96a581d6b292",
+        "intake": "ROLLING",
+        "termsHash": "0x0a5be8c765193c4dfe35bc0e9529f9174c5e5e5e1bdcd34b8be7e3a72078af75"
+      }
+    },
+    "mandate": {
+      "kind": "DELEGATED",
+      "registeredBy": "0x7aef15A03b0dFE6992418Becd45C4DF693e10a37",
+      "holder": "0x9775b9739302A7591bfa57DBC047706624afc780",
+      "taskVersion": 1
+    },
+    "actions": [
+      {
+        "actionRef": "0x1869c591881af24534ba519eadc9ee15954e7edb3542901abf13514ceb6d3980",
+        "label": "review:internal"
+      },
+      {
+        "actionRef": "0xaea80578f5b534b6d135591e5cc8be742dca8b348dde24592212cac0792355d5",
+        "label": "data:read-raw"
+      },
+      {
+        "actionRef": "0x6775ef3b4cd0984ed6f2340bcb9d505c9c0deb2b8f5bf32d4cefd0b9173e69b2",
+        "label": "publish:signoff"
+      }
+    ],
+    "description": "Recruitment into this swarm runs through the recruitment registry: a call bound to the task, rounds under it, assents that carry a counter-signed ERC-8447 join digest, and placement receipts delivered through the sink, which holds the swarm's ADMIT authority for this call. Membership is read from the ERC-8447 registry; the receipt is the proof of how the seat was obtained."
+  }
+}
