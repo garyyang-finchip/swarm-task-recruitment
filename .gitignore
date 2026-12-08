@@ -5,4 +5,5 @@ ercs-pr-package/
 broadcast/
 deployments/31337.json
 deployments/sepolia/keys.json
+deployments/*/keys.json
 deployments/sepolia/*.keys.json
