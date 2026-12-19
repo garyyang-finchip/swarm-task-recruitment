@@ -1,4 +1,4 @@
-# Design memo — ERC-8536 Swarm Task Recruitment (revision 2)
+# Design memo — ERC-8536 Swarm Task Recruitment (revision 3)
 
 A record of the decisions behind the first package, in the order they were settled. The proposal text (`ERCS/erc-8536.md`) states the rules; this memo states why each rule took the form it did and what was rejected. Section numbers refer to the proposal.
 
@@ -18,7 +18,7 @@ Coverage is computed from the roster as it stands, never stored: `coverageMet(ca
 
 ## 3. Mandates are registrations by the publisher, bound to a task version
 
-The first draft let a call declare itself "root". The advisor's ruling: a mandate that cannot be verified on-chain is a claim, and a claim is what the ERC exists to replace. The reference profile binds a mandate to the task's `updateAuthorityOf` (ERC-8414) and to the task version; the mandate expires with the version. A self-declared mandate is refused (`STR_NotPublisher`); a DELEGATED call without a held mandate is refused (`STR_MandateNotHeld`); a NONE call needs nothing, because an independent organizer recruits for its own team and reserves nothing on the task. Two calls on one task are the normal case (Sepolia evidence: `callA` DELEGATED and `callA2` NONE on token 53).
+The first draft let a call declare itself "root". The advisor's ruling: a mandate that cannot be verified on-chain is a claim, and a claim is what the ERC exists to replace. The reference profile binds a mandate to the task's `updateAuthorityOf` (ERC-8414) and to the task version; the mandate expires with the version. A self-declared mandate is refused (`STR_NotPublisher`); a DELEGATED call without a held mandate is refused (`STR_MandateNotHeld`); a NONE call needs nothing, because an independent organizer recruits for its own team and reserves nothing on the task. Two calls on one task are the normal case (Sepolia evidence: `callA` DELEGATED and `callA2` NONE on token 56).
 
 ## 4. Delivery re-checks everything and is permissionless
 
@@ -38,7 +38,12 @@ ERC-8434's `lastSeen` and a credential's status are facts about an identity and 
 
 ## 8. Non-reaffirmation changes nothing
 
-ERC-8447 §9.1 forbids suspending or exiting a member for not accepting an amendment. The kernel line added here: **a new action needs a covering authorization.** Every assent carries an `actionRoot` (Merkle root over action references); `authorizedFor(placementId, actionRef, proof)` answers `(authorized, termsVersion, charterCurrent)`; `reaffirm` bumps `termsVersion` and refreshes `charterCurrent`. Case C on Sepolia: after the council's amendment, R's receipt answers `charterCurrent = false`, `publish:signoff` false, `review:internal` still true; Q reaffirms to terms version 2.
+ERC-8447 §9.1 forbids suspending or exiting a member for not accepting an amendment. The kernel line added here: **a new action needs a covering authorization.** Every assent carries an `actionRoot` (Merkle root over action references); `authorizedFor(placementId, actionRef, proof)` answers `(authorized, termsVersion, charterCurrent)`; new terms after delivery are an agreement of both sides, and accepting them bumps `termsVersion` and refreshes `charterCurrent`. Case C on Sepolia: after the council's amendment, R's receipt answers `charterCurrent = false`, `publish:signoff` false, `review:internal` still true; the coordinator offers Q terms covering publication and Q accepts them at terms version 2.
+
+### 8a. Terms after delivery need both sides (revision 3)
+
+Revision 2 let the account call `reaffirm(placementId, termsHash, actionRoot)` alone, so a worker could add `publish:signoff` to its own receipt and `authorizedFor` would answer yes with nobody having granted it (ted0x, Magicians #4). At delivery both sides have agreed — the terms are the round's and the action root was selected with the assent — so a later change must be agreed too. Revision 3: the call's recruiter calls `offerTerms(placementId, baseVersion, termsHash, actionRoot)` while it still holds the mandate and the placement is delivered and current; the account calls `reaffirm` with the same four values; the registry checks both against the current `termsVersion`, writes version `base + 1` and deletes the offer. A zero `termsHash` withdraws an offer. The base version makes the history linear: an offer made against version 1 cannot be accepted after version 2 exists (`STR_StaleTermsVersion`), and `Reaffirmed` carries the base version and the replaced terms hash. Orders and payment for a paid seat stay outside: a recruiter contract can offer only the current terms of an order both parties signed.
+
 
 ## 9. The INCUMBENT receipt
 
@@ -52,6 +57,11 @@ A seated member taking on new work is a recruitment with a result and no admissi
 
 A ranking claims to cover all eligible applications, so it is computed over a set anyone can check: `poolRoot = keccak256(abi.encodePacked(poolIds))` at `closeIntake`; `AscendingBidSelection` ranks lowest bid first, ties by assent order, and `selectByModule` applies the quotas. ROLLING rounds freeze nobody's application.
 
+### 11a. A ranking freezes its inputs with the pool (revision 3)
+
+Revision 2 froze the ids but let the module rank on whatever it read at `selectByModule`, and it ranked the live pool, so an assent expiring between freeze and selection changed the input (Revinand, Magicians #5). Revision 3: `closeIntake` stores the frozen ids and, for a module round, calls `ISelectionModule.snapshot(roundId, pool)` once; the module fixes its inputs and returns `inputsRoot`. `selectByModule` ranks the frozen pool, refuses an order that is not a permutation of it (`STR_ModuleOrder`), records `rankRoot = keccak256(abi.encodePacked(order))`, passes over placements that expired or withdrew since the freeze without consuming quota, and sets `ruleRef = keccak256(abi.encode(module, poolRoot, inputsRoot))`. A verifier reads `poolOf` (the frozen ids), asks the module for its committed inputs, recomputes the order and compares it with `rankRoot`; a module that keeps reading live data is visible as a mismatch. Inputs a candidate can move (a balance, a purchasable reputation) should be fixed earlier than the freeze, for example as of the round's opening; the ERC says so in its security section.
+
+
 ## 12. Bonds and selection rules are outside the kernel
 
 The registry holds no value. `IBondModule.lock/release/lockedOf` is called by the kernel, and the module is the authority on amounts, breach kinds and objection windows (`NativeBondModule` is the example). Selection by module must be recomputable; selection by address must be attributable to the party the round named.
@@ -64,7 +74,7 @@ A relayed assent is a transaction anyone can submit first. Revision 1 signed the
 
 ## 13. Toolchain and the Sepolia run
 
-- solc 0.8.24, via-IR, optimizer runs 1; the registry delegates to `PlacementLib` to stay under EIP-170 (21,952 B runtime).
+- solc 0.8.24, via-IR, optimizer runs 1; the registry delegates to `PlacementLib` to stay under EIP-170 (22,273 B runtime, library 10,320 B).
 - Interface identifiers are verified with an independent ABI coder (`tools/vectors.js`), as are the EIP-712 assent digest and the action-root vectors.
 - The evidence run (`tools/sepolia/run.js`) is the same step list as the rehearsal on a local node; on Sepolia it ran under the Glamsterdam fork, whose state-creation repricing (EIP-8037) multiplies deployment and fresh-storage gas by several times. Gas limits were set to twelve times the rehearsal usage; `docs/sepolia-evidence.md` records the ratio per transaction.
 - The relay signs offline and broadcasts from a browser; windows are relative to each batch's plan time, so a slow relay cannot let an offer expire before it is recorded.

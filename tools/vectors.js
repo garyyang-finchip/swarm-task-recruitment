@@ -33,7 +33,7 @@ const registrySigs = [
   "select(bytes32,bytes32[],uint8[],bytes32)", "selectByModule(bytes32)",
   "deliver(bytes32)", "deliverGroup(bytes32[])", "deliverSubstitute(bytes32,bytes32)",
   "getPlacement(bytes32)", "charterSigOf(bytes32)", "authorizedFor(bytes32,bytes32,bytes32[])", "seatHeld(bytes32)",
-  "reaffirm(bytes32,bytes32,bytes32)", "reportLapse(bytes32,bytes32,bytes32)", "cureLapse(bytes32,bytes32)", "lapseStanding(bytes32)",
+  "offerTerms(bytes32,uint32,bytes32,bytes32)", "reaffirm(bytes32,uint32,bytes32,bytes32)", "termsOfferOf(bytes32)", "reportLapse(bytes32,bytes32,bytes32)", "cureLapse(bytes32,bytes32)", "lapseStanding(bytes32)",
   "clock()", "CLOCK_MODE()",
 ];
 const ids = {
@@ -42,7 +42,7 @@ const ids = {
     "acceptanceCurrent(bytes32,address)", "rosterGone(bytes32)", "supportsInterface(bytes4)"]),
   IObligationSource: interfaceId([`status(${TASKREF})`, `publisherOf(${TASKREF})`, "supportsInterface(bytes4)"]),
   IScreeningModule: interfaceId(["screen(bytes32,bytes32,address,bytes32)", "supportsInterface(bytes4)"]),
-  ISelectionModule: interfaceId(["rank(bytes32,bytes32[])", "supportsInterface(bytes4)"]),
+  ISelectionModule: interfaceId(["snapshot(bytes32,bytes32[])", "rank(bytes32,bytes32[])", "supportsInterface(bytes4)"]),
   IBondModule: interfaceId(["lock(bytes32,address,bytes32)", "release(bytes32)", "lockedOf(bytes32)", "supportsInterface(bytes4)"]),
 };
 fs.writeFileSync(path.join(OUT, "interface-ids.json"), JSON.stringify(ids, null, 2) + "\n");

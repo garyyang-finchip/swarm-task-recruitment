@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the Sepolia evidence record from a finished relay run:
-//   node tools/sepolia/evidence.js --state deployments/sepolia-r2/state.json --keys deployments/sepolia-r2/keys.json --env deployments/sepolia-r2/env.json \
-//        --gasref deployments/sepolia-r2/rehearsal.json --dir deployments/sepolia-r2 --record deployments/sepolia-r2.json --doc docs/sepolia-evidence.md --revision 2
+//   node tools/sepolia/evidence.js --state deployments/sepolia-r3/state.json --keys deployments/sepolia-r3/keys.json --env deployments/sepolia-r3/env.json \
+//        --gasref deployments/sepolia-r3/rehearsal.json --dir deployments/sepolia-r3 --record deployments/sepolia-r3.json --doc docs/sepolia-evidence.md --revision 3
 // Writes the machine-readable record (--record, default deployments/sepolia.json) and the record for readers
 // (--doc, default docs/sepolia-evidence.md). Revision 1's run is kept as deployments/sepolia.json,
 // deployments/sepolia/ and docs/sepolia-evidence-r1.md.
@@ -54,11 +54,12 @@ const record = {
     secondCall: st.callA2, pack: DIR + "/case-a/swarm-pack.json" },
   caseC: { swarmId: st.swarmC, callId: st.callC, round: st.roundC1, placements: { c1: st.pCc1, c2: st.pCc2, c3: st.pCc3, Q: st.pQ, R: st.pR }, amendmentIssue: st.issueC,
     pack: DIR + "/case-c/swarm-pack.json", packV2: DIR + "/case-c/swarm-pack-v2.json" },
+  ...(st.reads && st.reads["A: round 1 selection record"] ? { revision3: { selectionRecord: st.reads["A: round 1 selection record"], inputsRecomputed: st.reads["A: module inputs recomputed from the frozen pool"], rankRecomputed: st.reads["A: ranking recomputed from the frozen pool"] } } : {}),
   ...(st.roundA5 ? { revision2: { bondModule: st.NativeBondModule, round: st.roundA5, placement: st.pb1, bond: "0.001 ETH" } } : {}),
   reads: st.reads,
   steps: st.steps.map((s, i) => s.read ? { index: i, label: s.label, read: true, block: s.block, result: s.result } : s.waitedUntil ? { index: i, label: s.label, waitedUntil: s.waitedUntil }
     : { index: i, label: s.label, from: s.from, tx: s.hash, block: s.block, gasUsed: s.gasUsed, contractAddress: s.contractAddress,
-    reverted: s.reverted || undefined, revertReason: s.reason || undefined, rehearsalGas: gasref[s.label] ? gasref[s.label].toString() : undefined }),
+    reverted: s.reverted || undefined, revertReason: s.reason || undefined, incident: s.incident || undefined, rehearsalGas: gasref[s.label] ? gasref[s.label].toString() : undefined }),
 };
 fs.writeFileSync(path.join(ROOT, RECORD), JSON.stringify(record, null, 2) + "\n");
 
@@ -69,6 +70,7 @@ const totalGas = txs.reduce((a, s) => a + BigInt(s.gasUsed), 0n);
 const firstBlock = Math.min(...txs.map((s) => s.block)), lastBlock = Math.max(...txs.map((s) => s.block));
 const ratio = (s) => gasref[s.label] ? (Number(BigInt(s.gasUsed) * 100n / gasref[s.label]) / 100).toFixed(2) + "×" : "";
 const reverted = txs.filter((s) => s.reverted).length;
+const incidents = txs.filter((s) => s.incident);
 const j = (v) => "`" + JSON.stringify(v) + "`";
 
 const preface = REVISION === 1
@@ -76,12 +78,12 @@ const preface = REVISION === 1
   : "";
 const scope = REVISION === 1
   ? "The run deploys the reference contracts of revision 1 (now \`assets/erc-8536/contracts\`; built before the number assignment from the same files under \`assets/erc-9999/contracts\`, so the metadata hash appended to the deployed bytecode reflects the old source paths) and executes the four end-to-end cases of the test suite (\`test/STRCaseA.t.sol\` … \`test/STRCaseD.t.sol\`)"
-  : `The run deploys the reference contracts of revision ${REVISION} (\`assets/erc-8536/contracts\`) and executes the four end-to-end cases of the test suite (\`test/STRCaseA.t.sol\` … \`test/STRCaseD.t.sol\`), then segment R2: the two refusals revision 2 introduced (\`test_depositByThirdPartyRefused\`, \`test_assentBySigWithWrongCharterSigRefused\` in \`test/STRKernel.t.sol\`) on a bonded round of the Case A call,`;
+  : `The run deploys the reference contracts of revision ${REVISION} (\`assets/erc-8536/contracts\`) and executes the four end-to-end cases of the test suite (\`test/STRCaseA.t.sol\` … \`test/STRCaseD.t.sol\`), then segment R2: the two refusals revision 2 introduced (\`test_depositByThirdPartyRefused\`, \`test_assentBySigWithWrongCharterSigRefused\` in \`test/STRKernel.t.sol\`) on a bonded round of the Case A call,${REVISION >= 3 ? " and segment R3: the two refusals revision 3 introduced (a reaffirmation nobody offered, \`test_workerCannotWriteItselfNewTerms\`, and an offer against a replaced terms version, \`test_onlyTheRecruiterOffers_acceptanceMustMatchTheOffer\` in \`test/STRReaffirm.t.sol\`)," : ""}`;
 let md = `# Sepolia evidence run — Swarm Task Recruitment reference implementation (revision ${REVISION})
 
-Chain: Sepolia (chain id 11155111). Deployer: ${ad(accounts.deployer)}. Blocks ${firstBlock}–${lastBlock}, ${txs.length} transactions and ${readSteps.length} reads, ${n(totalGas)} gas in total. Every transaction below did what the step list expected on the first attempt: ${txs.length - reverted} succeeded (status 1) and ${reverted} were refused by the contracts as the step required (status 0, marked "refused" below, with the revert selector read back by replaying the call at the block); nothing was retried, replaced or skipped.${preface}
+Chain: Sepolia (chain id 11155111). Deployer: ${ad(accounts.deployer)}. Blocks ${firstBlock}–${lastBlock}, ${txs.length} transactions and ${readSteps.length} reads, ${n(totalGas)} gas in total. ${incidents.length ? `${txs.length - reverted - incidents.length} transactions succeeded (status 1), ${reverted} were refused by the contracts as the step required (status 0, marked "refused" below, with the revert selector read back by replaying the call at the block), and ${incidents.length === 1 ? "one transaction" : incidents.length + " transactions"} reverted for a reason outside the contracts under test (marked "incident" below and described under *Relay incident*); apart from the recovery steps described there, nothing was retried, replaced or skipped.` : `Every transaction below did what the step list expected on the first attempt: ${txs.length - reverted} succeeded (status 1) and ${reverted} were refused by the contracts as the step required (status 0, marked "refused" below, with the revert selector read back by replaying the call at the block); nothing was retried, replaced or skipped.`}${preface}
 
-${scope} against the **live** ERC-8447 swarm registry, the **live** ERC-8436 registry and the **live** ERC-8414 task token on Sepolia, with the same step list that \`tools/sepolia/run.js\` runs against a local node (\`tools/sepolia/rehearse.sh\`). Machine-readable record: \`${RECORD}\`; per-batch receipts: \`${DIR}/receipts-*.json\`; the signed transactions as broadcast: \`${DIR}/batch-*.json\`.${REVISION > 1 ? " The revision-1 run (registry `0x4CE863b29b5ff467BE3A2008774c275d711A5604`) is kept as `deployments/sepolia.json`, `deployments/sepolia/` and `docs/sepolia-evidence-r1.md`." : ""}
+${scope} against the **live** ERC-8447 swarm registry, the **live** ERC-8436 registry and the **live** ERC-8414 task token on Sepolia, with the same step list that \`tools/sepolia/run.js\` runs against a local node (\`tools/sepolia/rehearse.sh\`). Machine-readable record: \`${RECORD}\`; per-batch receipts: \`${DIR}/receipts-*.json\`; the signed transactions as broadcast: \`${DIR}/batch-*.json\`.${REVISION > 2 ? " The revision-2 run (registry `0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292`) is kept as `deployments/sepolia-r2.json`, `deployments/sepolia-r2/` and `docs/sepolia-evidence-r2.md`." : ""}${REVISION > 1 ? " The revision-1 run (registry `0x4CE863b29b5ff467BE3A2008774c275d711A5604`) is kept as `deployments/sepolia.json`, `deployments/sepolia/` and `docs/sepolia-evidence-r1.md`." : ""}
 
 Sepolia runs the Glamsterdam fork (since 2026-10-06), whose state-creation repricing (EIP-8037) makes every deployment and every fresh storage write several times more expensive than on a pre-Glamsterdam node. The "ratio" column compares each transaction's gas with the same step on the local rehearsal chain (Cancun pricing); the gas limits were set to twelve times the rehearsal usage for that reason.
 
@@ -101,7 +103,7 @@ Live dependencies: ERC-8447 \`SwarmRegistry\` ${ad(st.SwarmRegistry)}, ERC-8436 
 | Role in the run | Address |
 |---|---|
 `;
-const roleOf = { deployer: "deployer, task publisher", coord: "coordinator (initiator of both swarms, call holder)", rival: "rival (self-declared mandate, refused)", w1: "worker 1 (expiring offer; Q in Case C)", w2: "worker 2 (leaves; substitution target)", w3: "worker 3 (backfill; refused substitute)", c1: "council member 1 (INCUMBENT in Case D; verifier in Case C)", c2: "council member 2 / verifier", c3: "council member 3 / verifier", rv: "reviewer (lapses; R in Case C)", rv2: "reviewer 2 (substitute)", b1: "bonded candidate (segment R2)" };
+const roleOf = { deployer: "deployer, task publisher", coord: "coordinator (initiator of both swarms, call holder)", rival: "rival (self-declared mandate, refused)", w1: "worker 1 (expiring offer; Q in Case C)", w2: "worker 2 (leaves; substitution target)", w3: "worker 3 (backfill; refused substitute)", c1: "council member 1 (INCUMBENT in Case D; verifier in Case C)", c2: "council member 2 / verifier", c3: "council member 3 / verifier", rv: "reviewer (lapses; R in Case C; refused self-grant in segment R3)", rv2: "reviewer 2 (substitute)", b1: "bonded candidate (segment R2)" };
 for (const [k, a] of Object.entries(accounts)) md += `| ${roleOf[k] || k} (\`${k}\`) | ${ad(a)} |\n`;
 
 md += `
@@ -143,7 +145,7 @@ Transactions, reads (in the order the relay made them) and waits, numbered as in
 st.steps.forEach((s, i) => {
   if (s.read) { md += `| ${i} | ${s.label} | | read | ${s.block} | | | ${j(s.result)} |\n`; return; }
   if (s.waitedUntil) { md += `| ${i} | ${s.label} | | wait | | | | until ${new Date(s.waitedUntil * 1000).toISOString()} |\n`; return; }
-  const res = s.reverted ? `refused: \`${s.reason}\`` : s.contractAddress ? `deployed ${ad(s.contractAddress)}` : "ok";
+  const res = s.incident ? `incident: ${s.incident}` : s.reverted ? `refused: \`${s.reason}\`` : s.contractAddress ? `deployed ${ad(s.contractAddress)}` : "ok";
   md += `| ${i} | ${s.label} | \`${s.from}\` | ${tx(s.hash)} | ${s.block} | ${n(s.gasUsed)} | ${ratio(s)} | ${res} |\n`;
 });
 
@@ -152,12 +154,19 @@ md += `
 
 - **Mandate is a registration, not a claim** (step "mandate: register coord" vs "mandate: rival self-declares (refused)" → \`STR_NotPublisher\`; "A: rival openCall (DELEGATED, refused)" → \`STR_MandateNotHeld\`). Only the task publisher can bind a DELEGATED call to the task, and the binding carries the task version.
 - **Two calls on one task are legitimate** (\`callA2\`): the coordinator opens a second call bound to the same task without disturbing the first.
-- **Case A — batch intake, deterministic selection, delivery re-checks, expiry.** Round 1 freezes the pool (\`poolRoot\`), \`AscendingBidSelection\` ranks lowest bid first (ties by assent order), the reviewer (bid 0) ranks first, and the two cheapest workers plus the reviewer are delivered; coverage and \`rosterMet\` read false before the reviewer and true after; the swarm reads ACTIVE. Worker 1's offer expired before delivery and the delivery was refused (\`STR_OfferExpired\`); applying on the swarm directly leaves w1 a CANDIDATE with no receipt.
+- **Case A — batch intake, deterministic selection, delivery re-checks, expiry.** Round 1 freezes the pool (\`poolRoot\`), \`AscendingBidSelection\` ranks lowest bid first (ties by assent order), the reviewer (bid 0) ranks first, and the two cheapest workers plus the reviewer are delivered;${REVISION >= 3 ? " the round records the module's commitment to the bids it froze (\`inputsRoot\`) and the hash of the order applied (\`rankRoot\`), and the reads \"A: module inputs recomputed from the frozen pool\" and \"A: ranking recomputed from the frozen pool\" rebuild both from \`poolOf\` alone and match the record;" : ""} coverage and \`rosterMet\` read false before the reviewer and true after; the swarm reads ACTIVE. Worker 1's offer expired before delivery and the delivery was refused (\`STR_OfferExpired\`); applying on the swarm directly leaves w1 a CANDIDATE with no receipt.
 - **Case B — response duty, substitution vs backfill.** The observer reports a lapse on the reviewer; \`lapseStanding\` is false during the cure window and true after it; \`deliverSubstitute\` seats rv2 with method SUBSTITUTE and \`previous\` pointing at rv's receipt, and rv's \`authorizedFor(review)\` turns false. Worker 2 leaves on its own: substitution for it is refused (\`SPA_PreviousNotSeated\`), coverage reads unmet, and a fresh round backfills w3 with method ADMIT.
 - **Case D — the INCUMBENT receipt.** A work-package round with terms v2 is opened; council member c1, already seated, is delivered a second receipt of kind INCUMBENT whose \`authorizedFor\` covers the new action set while the seat is not re-admitted (seat counts unchanged).
-- **Case C — charter amendment through the ERC-8436 council.** The AMEND authority is the decision adapter; the amendment is proposed, voted and enacted on the live ACDF registry; afterwards R's receipt reads \`charterCurrent = false\` while its internal-review authorization stands and its sign-off authorization is false; Q reaffirms and gets \`termsVersion\` 2 with \`charterCurrent = true\`. Non-reaffirmation changed nothing by itself (ERC-8447 §9.1).
+- **Case C — charter amendment through the ERC-8436 council.** The AMEND authority is the decision adapter; the amendment is proposed, voted and enacted on the live ACDF registry${st.issueC1Lapsed ? " (on the second issue of the same proposal; see *Relay incident*)" : ""}; afterwards R's receipt reads \`charterCurrent = false\` while its internal-review authorization stands and its sign-off authorization is false; ${REVISION >= 3 ? "the coordinator offers Q terms covering publication against terms version 1 and Q accepts the offer" : "Q reaffirms"} and gets \`termsVersion\` 2 with \`charterCurrent = true\`. Non-reaffirmation changed nothing by itself (ERC-8447 §9.1).
 `;
 if (st.roundA5) md += `- **R2 — the two revision-2 fixes.** Round 5 of the Case A call names \`NativeBondModule\` as its bond. The rival deposits 1 wei "in the round": the deposit lands on the rival's own placement id, b1's deposit record stays empty, and the rival's reclaim clears its record entirely — the pre-emption revision 1 allowed has nothing to attach to. The rival then submits b1's signed assent with a substituted charter signature: refused (\`STR_BadSignature\`), b1's assent nonce still 0. The genuine relay of the same signature goes through (nonce 1), the coordinator selects b1, and the delivery locks b1's own 0.001 ETH deposit and seats b1 \`ACTIVE\` in the live ERC-8447 swarm.
+`;
+if (REVISION >= 3 && st.reads && st.reads["R3: Q receipt terms (version 2)"]) md += `- **R3 — the two revision-3 fixes.** R, recruited to review only, calls \`reaffirm\` with terms covering publication that nobody offered: refused (\`STR_NoTermsOffer\`), and R's \`authorizedFor(publish:signoff)\` still reads false. The coordinator then offers Q new terms against terms version 1, which Q's acceptance in Case C replaced: refused (\`STR_StaleTermsVersion\`). Q's receipt stays at terms version 2 and no offer is open.
+`;
+if (incidents.length && st.issueC1Lapsed) md += `
+## Relay incident
+
+The transactions of this run were signed offline and broadcast in batches from a browser on another machine (the signed batches are kept in \`${DIR}/\`). After the council proposal of Case C was opened (step "C1: council.open AMEND"), that machine went offline for longer than the proposal's 15-minute ballot window. The first ballot broadcast after it came back, ${tx(incidents[0].hash)} at block ${incidents[0].block}, reverted with \`ACDF: body window closed\` — the ERC-8436 registry refusing a ballot outside its window, as it should. The issue (\`${st.issueC1Lapsed}\`) was then settled as it stood: no ballots, no decision, status quo (state 4, outcome type 2). Settling ended its proceeding, and the same proposal was opened again ("C1: council.open AMEND again"); the ballots, settlement and execution of Case C ran on that second issue (\`${st.issueC}\`) inside its window. Batch 13 (\`${DIR}/batch-13.json\`) is kept as first signed: only its first transaction was broadcast, and its remaining steps were signed again after the recovery steps, in batches 15 and 16. Nothing in the recruitment registry was touched by the incident: the recruitment steps before and after it are the ones of the step list, with the nonces they were signed with.
 `;
 fs.mkdirSync(path.join(ROOT, "docs"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, DOC), md);

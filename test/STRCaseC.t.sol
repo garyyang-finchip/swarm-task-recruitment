@@ -9,14 +9,9 @@ import {IACDFPolicyRegistry as FixturePolicies} from "./fixtures/acdf/interfaces
 import {IACDFRegistry} from "./fixtures/swarm-ai/adapters/interfaces/IACDFRegistry.sol";
 import {ACDFTypes as A} from "./fixtures/swarm-ai/adapters/interfaces/ACDFTypes.sol";
 
-/// Case C — the objective changes and one member does not follow. A council of three verifiers
-/// (the swarm's AMEND authority through the collective-decision adapter) decides to turn the
-/// internal study into a public, co-signed report: a material amendment. The reviewer R does not
-/// accept the new commitment; the worker Q reaffirms new terms. Three facts hold at once: the
-/// decision is on record (Final, Binding, Decided Yes, consumer = the adapter), R keeps its seat
-/// and its receipt, and R has no authorization for the new action. Also: a task version that comes
-/// back to the old content does not revive an old assent, and a settled submission is unaffected.
-contract STRCaseC is STRBase {
+/// The setting of case C: a swarm with a council of three verifiers as its AMEND authority, one call, and
+/// five delivered placements (three verifiers, the worker Q, the reviewer R). Shared with STRReaffirm.
+abstract contract STRCaseCSetup is STRBase {
     ACDFPolicyRegistry policies;
     ACDFRegistry acdf;
     SwarmDecisionAdapter council;
@@ -71,7 +66,16 @@ contract STRCaseC is STRBase {
     }
 
     function roster() internal view returns (address[] memory r) { r = new address[](3); r[0] = c1; r[1] = c2; r[2] = c3; }
+}
 
+/// Case C — the objective changes and one member does not follow. A council of three verifiers
+/// (the swarm's AMEND authority through the collective-decision adapter) decides to turn the
+/// internal study into a public, co-signed report: a material amendment. The reviewer R does not
+/// accept the new commitment; the worker Q accepts new terms the coordinator offers. Three facts
+/// hold at once: the decision is on record (Final, Binding, Decided Yes, consumer = the adapter),
+/// R keeps its seat and its receipt, and R has no authorization for the new action. Also: a task version that comes
+/// back to the old content does not revive an old assent, and a settled submission is unaffected.
+contract STRCaseC is STRCaseCSetup {
     function test_C_decisionAmendsMaterially_RKeepsSeatWithoutNewAuthorization_QReaffirms() public {
         // C1 — the council decides: amend to charter v2 with a changed commitment (co-signed public report)
         bytes memory call = abi.encodeCall(ISwarmRegistry.amend, (swarmId, CHARTER2, "ipfs://charter-v2", bytes32(0), COMMIT2, false));
@@ -111,11 +115,14 @@ contract STRCaseC is STRBase {
         (ok,, current) = str.authorizedFor(pr, ACT_REVIEW, noProof());
         assertTrue(ok); assertFalse(current);
 
-        // C4 — Q accepts the new charter on the swarm and reaffirms new terms covering publication
+        // C4 — Q accepts the new charter on the swarm; the coordinator offers Q new terms covering
+        // publication against Q's terms version 1, and Q accepts exactly that offer
         vm.prank(w1);
         swarms.acceptCharter(swarmId, CHARTER2);
+        vm.prank(coord);
+        str.offerTerms(pq, 1, TERMS2, root2(ACT_PUBLISH, ACT_DATA));
         vm.prank(w1);
-        str.reaffirm(pq, TERMS2, root2(ACT_PUBLISH, ACT_DATA));
+        str.reaffirm(pq, 1, TERMS2, root2(ACT_PUBLISH, ACT_DATA));
         (ok, tv, current) = str.authorizedFor(pq, ACT_PUBLISH, proofFor(ACT_DATA));
         assertTrue(ok); assertEq(tv, 2); assertTrue(current);
         // Q's authorization is a precondition, not the publisher's own permission: an endpoint still
@@ -128,7 +135,7 @@ contract STRCaseC is STRBase {
         // nobody may reaffirm for someone else
         vm.prank(w1);
         vm.expectRevert(STR_NotAccount.selector);
-        str.reaffirm(pr, TERMS2, root2(ACT_PUBLISH, ACT_REVIEW));
+        str.reaffirm(pr, 1, TERMS2, root2(ACT_PUBLISH, ACT_REVIEW));
 
         // R may leave inside the exit window without consequence under the swarm's own rule; the receipt
         // then reports the seat as no longer held, and coverage drops

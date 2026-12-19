@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes the swarm packs that the Case A and Case C charter URIs of the Sepolia run point to:
-//   node tools/sepolia/packs.js --state deployments/sepolia-r2/state.json --keys deployments/sepolia-r2/keys.json --env deployments/sepolia-r2/env.json --dir deployments/sepolia-r2 --revision 2
+//   node tools/sepolia/packs.js --state deployments/sepolia-r3/state.json --keys deployments/sepolia-r3/keys.json --env deployments/sepolia-r3/env.json --dir deployments/sepolia-r3 --revision 3
 // The packs follow the ERC-8447 swarm-pack shape and carry the ERC-8536 recruitment extension (x-recruitment).
 // The charter hashes of the evidence run are labels hashed with keccak256 (see tools/sepolia/run.js), recorded here verbatim.
 "use strict";

@@ -4,7 +4,9 @@
 // Deploys the reference contracts and executes cases A, B, C and D against the LIVE swarm registry
 // (Swarm AI Framework reference deployment), the LIVE token-bound task tender kernel and the LIVE
 // collective-decision registries on Sepolia, then (segment R2) the two revision-2 refusals: a
-// third-party deposit in a bonded round and a relayed assent with a substituted charter signature.
+// third-party deposit in a bonded round and a relayed assent with a substituted charter signature, and
+// (segment R3) the revision-3 refusals: a reaffirmation nobody offered and an offer against a replaced
+// terms version. Case A also reads back the frozen pool and recomputes the ranking against its record.
 // Two modes, one step list:
 //
 //   direct  — an RPC the process can reach (a local anvil for rehearsal):
@@ -52,6 +54,7 @@ const H = { charterA: id("str-evidence charter A v1"), commitA: id("str-evidence
 const leaf = (ref) => ethers.keccak256(ethers.solidityPacked(["bytes32"], [ref]));
 const pair = (a, b) => (BigInt(a) <= BigInt(b)) ? ethers.keccak256(ethers.concat([a, b])) : ethers.keccak256(ethers.concat([b, a]));
 const ROOT_REVIEW = leaf(ACT.review), ROOT_REVIEW_DATA = pair(leaf(ACT.review), leaf(ACT.data)), ROOT_PUBLISH_DATA = pair(leaf(ACT.publish), leaf(ACT.data));
+const ROOT_PUBLISH_REVIEW = pair(leaf(ACT.publish), leaf(ACT.review));
 
 // ---------------------------------------------------------------- artifacts
 function artifact(file, name) { return JSON.parse(fs.readFileSync(path.join(OUT_DIR, file, name + ".json"), "utf8")); }
@@ -133,6 +136,8 @@ function assentSig(wallet, registry, a, nonce, deadline) {
 // ---------------------------------------------------------------- the run
 class NeedValue extends Error {}
 function need(st, key) { if (st[key] === undefined) throw new NeedValue(key); return st[key]; }
+// a read whose arguments come from an earlier read waits for that read's result (a later relay batch)
+function needRead(st, label) { if (!st.reads || st.reads[label] === undefined) throw new NeedValue("read: " + label); return st.reads[label]; }
 
 function steps(ctx, st, keys) {
   const D = keys.deployer.address, coord = keys.coord.address, rival = keys.rival.address;
@@ -171,7 +176,7 @@ function steps(ctx, st, keys) {
   }
 
   // ---- funding of the actors that send their own transactions
-  for (const [who, amt] of [["coord", "0.2"], ["rival", "0.02"], ["w1", "0.03"], ["w2", "0.02"], ["c1", "0.02"], ["c2", "0.02"]]) {
+  for (const [who, amt] of [["coord", "0.2"], ["rival", "0.02"], ["w1", "0.03"], ["w2", "0.02"], ["c1", "0.02"], ["c2", "0.02"], ["rv", "0.01"]]) {
     push({ label: `fund ${who}`, from: "deployer", gas: 21_000n, to: () => keys[who].address, data: () => "0x", value: ethers.parseEther(amt) });
   }
 
@@ -210,9 +215,17 @@ function steps(ctx, st, keys) {
     assentStep(`A: assent ${who} (ask ${bid})`, w[who], (env) => encodeAssent(w[who], rA1(), ROLE.worker, ROOT_REVIEW_DATA, bid, { swarmId: need(st, "swarmA"), charterHash0: H.charterA }, `A: assent ${who}`, env), (r, s) => { s["p" + who] = placementIdOf(rA1(), w[who].address); });
   }
   assentStep("A: assent rv (reviewer)", w.rv, (env) => encodeAssent(w.rv, rA1(), ROLE.reviewer, ROOT_REVIEW, 0n, { swarmId: need(st, "swarmA"), charterHash0: H.charterA }, "A: assent rv", env), (r, s) => { s.prv = placementIdOf(rA1(), w.rv.address); });
-  call("A: closeIntake (recruiter, early)", "coord", str, I.RecruitmentRegistry, "closeIntake", () => [rA1()], 300_000n,
+  call("A: closeIntake (recruiter, early)", "coord", str, I.RecruitmentRegistry, "closeIntake", () => [rA1()], 700_000n,
     { after: (r, s) => { for (const l of r.logs) { try { const p = ILib.parseLog(l); if (p && p.name === "IntakeClosed") s.poolRootA1 = p.args.poolRoot; } catch {} } } });
   call("A: selectByModule", "deployer", str, I.RecruitmentRegistry, "selectByModule", () => [rA1()], 600_000n);
+  // a verifier's view of the ranking, from the chain alone: the frozen pool, the recorded roots, and the
+  // module's inputs commitment and order recomputed from them
+  read("A: frozen pool", str, I.RecruitmentRegistry, "poolOf", () => [rA1()], (d) => d[0].map((x) => x));
+  read("A: round 1 selection record", str, I.RecruitmentRegistry, "getRound", () => [rA1()], (d) => ({ poolRoot: d[0].poolRoot, inputsRoot: d[0].inputsRoot, rankRoot: d[0].rankRoot }));
+  read("A: module inputs recomputed from the frozen pool", () => need(st, "AscendingBidSelection"), I.AscendingBidSelection, "snapshot", () => [rA1(), needRead(st, "A: frozen pool")],
+    (d) => ({ inputsRoot: d[0], matchesRecord: d[0] === st.reads["A: round 1 selection record"].inputsRoot }));
+  read("A: ranking recomputed from the frozen pool", () => need(st, "AscendingBidSelection"), I.AscendingBidSelection, "rank", () => [rA1(), needRead(st, "A: frozen pool")],
+    (d) => { const rr = ethers.keccak256(ethers.solidityPacked(d[0].map(() => "bytes32"), d[0])); return { order: d[0].map((x) => x), rankRoot: rr, matchesRecord: rr === st.reads["A: round 1 selection record"].rankRoot }; });
   call("A: deliver w2", "deployer", str, I.RecruitmentRegistry, "deliver", () => [need(st, "pw2")], 900_000n);
   call("A: deliver c1", "deployer", str, I.RecruitmentRegistry, "deliver", () => [need(st, "pc1")], 900_000n);
   read("A: coverage before reviewer", str, I.RecruitmentRegistry, "coverageMet", () => [need(st, "callA")], (d) => ({ met: d[0], missing: d[1] }));
@@ -291,6 +304,17 @@ function steps(ctx, st, keys) {
   const amendCall = () => I.SwarmRegistry.encodeFunctionData("amend", [need(st, "swarmC"), H.charterC2, ctx.charterURIC2 || "ipfs://str-evidence-charter-c-v2", ZERO32, H.commitC2, false]);
   call("C1: council.open AMEND (material: new commitment)", "deployer", () => need(st, "SwarmDecisionAdapter"), I.SwarmDecisionAdapter, "open", () => [need(st, "swarmC"), DP.AMEND, amendCall(), [w.c1.address, w.c2.address, w.c3.address]], 1_500_000n,
     { after: (r, s) => { for (const l of r.logs) { try { const p = I.SwarmDecisionAdapter.parseLog(l); if (p && p.name === "ProposalOpened") s.issueC = p.args.issueId; } catch {} } if (!s.issueC) { for (const l of r.logs) { try { const p = I.ACDFRegistry.parseLog(l); if (p && p.name === "IssueFiled") s.issueC = p.args.issueId; } catch {} } } if (!s.issueC) throw new Error("issue id not found"); } });
+  if (st.c1Lapsed) {
+    // Relay incident (revision-3 Sepolia run): the bridge to the broadcasting browser went offline after
+    // council.open, the 15-minute ballot window of that issue lapsed, and the first ballot sent after the
+    // reconnection reverted with "ACDF: body window closed" (recorded in the run as an incident). The lapsed
+    // issue is settled as it stands (no ballots: no decision, status quo), which ends its proceeding, and the
+    // same proposal is opened again; the ballots below then fall inside the new window.
+    call("C1: settleRound of the lapsed issue (no ballots: no decision)", "deployer", () => need(st, "ACDFRegistry"), I.ACDFRegistry, "settleRound", () => [need(st, "issueC1Lapsed")], 1_500_000n);
+    read("C1: lapsed issue result (no decision, status quo)", () => need(st, "ACDFRegistry"), I.ACDFRegistry, "getResult", () => [need(st, "issueC1Lapsed")], (d) => ({ state: Number(d[0].state), outcomeType: Number(d[0].outcomeType), outcomeYes: d[0].outcomeYes }));
+    call("C1: council.open AMEND again (same proposal, new ballot window)", "deployer", () => need(st, "SwarmDecisionAdapter"), I.SwarmDecisionAdapter, "open", () => [need(st, "swarmC"), DP.AMEND, amendCall(), [w.c1.address, w.c2.address, w.c3.address]], 9_000_000n,
+      { after: (r, s) => { let id; for (const l of r.logs) { try { const p = I.SwarmDecisionAdapter.parseLog(l); if (p && p.name === "ProposalOpened") id = p.args.issueId; } catch {} } if (!id) { for (const l of r.logs) { try { const p = I.ACDFRegistry.parseLog(l); if (p && p.name === "IssueFiled") id = p.args.issueId; } catch {} } } if (!id) throw new Error("issue id not found"); s.issueC = id; } });
+  }
   call("C1: c1 votes yes", "c1", () => need(st, "ACDFRegistry"), I.ACDFRegistry, "castBallot", () => [need(st, "issueC"), 1, 0, true], 300_000n);
   call("C1: c2 votes yes", "c2", () => need(st, "ACDFRegistry"), I.ACDFRegistry, "castBallot", () => [need(st, "issueC"), 1, 0, true], 300_000n);
   call("C1: settleRound", "deployer", () => need(st, "ACDFRegistry"), I.ACDFRegistry, "settleRound", () => [need(st, "issueC")], 400_000n);
@@ -302,7 +326,8 @@ function steps(ctx, st, keys) {
   read("C3: authorizedFor(R, publish:signoff) false", str, I.RecruitmentRegistry, "authorizedFor", () => [need(st, "pR"), ACT.publish, []], (d) => ({ authorized: d[0], termsVersion: Number(d[1]), charterCurrent: d[2] }));
   read("C3: authorizedFor(R, review:internal) true, charter not current", str, I.RecruitmentRegistry, "authorizedFor", () => [need(st, "pR"), ACT.review, []], (d) => ({ authorized: d[0], termsVersion: Number(d[1]), charterCurrent: d[2] }));
   call("C4: Q accepts charter v2", "w1", SR, I.SwarmRegistry, "acceptCharter", () => [need(st, "swarmC"), H.charterC2], 200_000n);
-  call("C4: Q reaffirms (publish + raw data)", "w1", str, I.RecruitmentRegistry, "reaffirm", () => [need(st, "pQ"), H.termsC2, ROOT_PUBLISH_DATA], 150_000n);
+  call("C4: coordinator offers Q terms v2 (publish + raw data) against version 1", "coord", str, I.RecruitmentRegistry, "offerTerms", () => [need(st, "pQ"), 1, H.termsC2, ROOT_PUBLISH_DATA], 200_000n);
+  call("C4: Q accepts the offer (reaffirm against version 1)", "w1", str, I.RecruitmentRegistry, "reaffirm", () => [need(st, "pQ"), 1, H.termsC2, ROOT_PUBLISH_DATA], 200_000n);
   read("C4: authorizedFor(Q, publish:signoff) true, v2, charter current", str, I.RecruitmentRegistry, "authorizedFor", () => [need(st, "pQ"), ACT.publish, [leaf(ACT.data)]], (d) => ({ authorized: d[0], termsVersion: Number(d[1]), charterCurrent: d[2] }));
   read("C4: authorizedFor(R, publish:signoff) still false", str, I.RecruitmentRegistry, "authorizedFor", () => [need(st, "pR"), ACT.publish, []], (d) => ({ authorized: d[0], termsVersion: Number(d[1]), charterCurrent: d[2] }));
   call("C: closeRound 1", "coord", str, I.RecruitmentRegistry, "closeRound", () => [need(st, "roundC1")], 200_000n);
@@ -337,6 +362,18 @@ function steps(ctx, st, keys) {
   read("R2: b1 member status (ACTIVE)", SR, I.SwarmRegistry, "memberStatus", () => [need(st, "swarmA"), w.b1.address], (d) => ({ status: Number(d[0]), exitReason: Number(d[1]) }));
   read("R2: b1 receipt", str, I.RecruitmentRegistry, "getPlacement", () => [need(st, "pb1")], (d) => ({ state: Number(d[0].state), kind: Number(d[0].kind), method: Number(d[0].method), seatEpoch: d[0].seatEpoch.toString() }));
   call("R2: closeRound 5", "coord", str, I.RecruitmentRegistry, "closeRound", () => [rA5()], 200_000n);
+
+  // ================================================================ R3: the revision-3 refusals, on chain
+  // R, recruited to review only, tries to write itself terms covering publication with nothing offered:
+  // refused, and the receipt still answers no. The coordinator then tries to offer Q terms against the
+  // version Q's acceptance replaced: refused, because every version names the one it replaces.
+  call("R3: R reaffirms publication with nothing offered (refused)", "rv", str, I.RecruitmentRegistry, "reaffirm",
+    () => [need(st, "pR"), 1, id("str-evidence terms R wrote itself"), ROOT_PUBLISH_REVIEW], 300_000n, { expectRevert: "STR_NoTermsOffer" });
+  read("R3: authorizedFor(R, publish:signoff) still false", str, I.RecruitmentRegistry, "authorizedFor", () => [need(st, "pR"), ACT.publish, [leaf(ACT.review)]], (d) => ({ authorized: d[0], termsVersion: Number(d[1]), charterCurrent: d[2] }));
+  call("R3: coordinator offers Q terms against the replaced version 1 (refused)", "coord", str, I.RecruitmentRegistry, "offerTerms",
+    () => [need(st, "pQ"), 1, id("str-evidence terms v3"), ROOT_PUBLISH_DATA], 300_000n, { expectRevert: "STR_StaleTermsVersion" });
+  read("R3: Q receipt terms (version 2)", str, I.RecruitmentRegistry, "getPlacement", () => [need(st, "pQ")], (d) => ({ termsVersion: Number(d[0].termsVersion), termsHash: d[0].termsHash, actionRoot: d[0].actionRoot }));
+  read("R3: open terms offer for Q (none)", str, I.RecruitmentRegistry, "termsOfferOf", () => [need(st, "pQ")], (d) => ({ baseVersion: Number(d[0].baseVersion), termsHash: d[0].termsHash }));
   return list;
 
   // ---- helpers bound to this run

@@ -1,0 +1,17 @@
+{
+  "receipts": [
+    {
+      "label": "C1: c1 votes yes",
+      "transactionHash": "0xcdc493b18bf6fcdb782f2dc7cc54bbfaac12e0d10be1e91701e8ef3561b4edef",
+      "status": 0,
+      "gasUsed": 50560,
+      "blockNumber": 12367076,
+      "blockTimestamp": 1797651828,
+      "contractAddress": null,
+      "effectiveGasPrice": "0x989691",
+      "logs": [],
+      "revertData": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000018414344463a20626f64792077696e646f7720636c6f7365640000000000000000",
+      "revertMessage": "execution reverted: ACDF: body window closed"
+    }
+  ]
+}

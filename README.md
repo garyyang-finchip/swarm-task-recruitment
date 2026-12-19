@@ -2,7 +2,7 @@
 
 > Calls, rounds, assents, selections and placement receipts that bind a task version to the seats of a swarm — the recruitment layer between a task standard (ERC-8414) and a swarm standard (ERC-8447).
 
-**Status:** reference v0.2.0 (2026-12-08), revision 2 of the draft (see *Revisions* below). Filed as ethereum/ERCs#2305 from branch `add-erc-swarm-task-recruitment`; number **ERC-8536** assigned by the editors on 2026-12-05. Discussion: Ethereum Magicians topic 30609 (`ERC-8536: Swarm Task Recruitment`). Revision 2 deployed on Sepolia on 2026-12-08 with all four end-to-end cases and the two revision-2 refusals executed against the **live** ERC-8447 swarm registry (`0x2C1065a0a892619c1c4288abaf319326C303a1bc`), the live ERC-8436 registry and the live ERC-8414 task token (`docs/sepolia-evidence.md`; recruitment registry `0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292`). The package: the full ERC text, the reference registry and its library, the swarm-registry sink adapter, the task-tender source, three module examples, five schemas, deterministic vectors and a Foundry suite of 33 tests run against the vendored ERC-8447, ERC-8414 and ERC-8436 reference contracts.
+**Status:** reference v0.3.0 (2026-12-19), revision 3 of the draft (see *Revisions* below). Filed as ethereum/ERCs#2305 from branch `add-erc-swarm-task-recruitment`; number **ERC-8536** assigned by the editors on 2026-12-05. Discussion: Ethereum Magicians topic 30609 (`ERC-8536: Swarm Task Recruitment`). Revision 3 deployed on Sepolia on 2026-12-19 with all four end-to-end cases, the revision-2 refusals and the revision-3 refusals executed against the **live** ERC-8447 swarm registry (`0x2C1065a0a892619c1c4288abaf319326C303a1bc`), the live ERC-8436 registry and the live ERC-8414 task token (`docs/sepolia-evidence.md`; recruitment registry `0x78c96BD77944a10a2E964AC7B9D977D0d6070d99`). The package: the full ERC text, the reference registry and its library, the swarm-registry sink adapter, the task-tender source, three module examples, five schemas, deterministic vectors and a Foundry suite of 42 tests run against the vendored ERC-8447, ERC-8414 and ERC-8436 reference contracts.
 
 ## What it is
 
@@ -27,10 +27,10 @@ assets/erc-8536/contracts/         STRTypes, STRErrors, RecruitmentRegistry + li
                                   TaskTenderSource), modules/ (AscendingBidSelection, ListScreen, NativeBondModule), vendored/ (kernel subsets)
 assets/erc-8536/schemas/           call-document, round-terms, application, placement-receipt, task-manifest-recruitment (x-recruitment)
 assets/erc-8536/vectors/           interface-ids, assent-digest, action-root (tools/vectors.js, ethers v6)
-test/                             Foundry suite (33 tests); test/fixtures/ vendors the ERC-8447 registry, the ERC-8414 kernel and the ERC-8436 registries
+test/                             Foundry suite (42 tests); test/fixtures/ vendors the ERC-8447 registry, the ERC-8414 kernel and the ERC-8436 registries
 tools/vectors.js                  regenerates the vectors with an independent ABI coder
 tools/sepolia/                    run.js (deployment and evidence run, direct or relayed), rehearse.sh, evidence.js, packs.js, relay helpers
-deployments/                      sepolia-r2.json and sepolia-r2/ (revision 2: receipts, signed batches, case packs, final state); sepolia.json and sepolia/ (revision 1)
+deployments/                      sepolia-r3.json and sepolia-r3/ (revision 3: receipts, signed batches, case packs, final state); sepolia-r2.* (revision 2); sepolia.json and sepolia/ (revision 1)
 scripts/make-filing-package.py    builds and lints the ethereum/ERCs submission package (ERCS/erc-N.md + assets/erc-N/)
 docs/                             design memo, Magicians post draft, Sepolia evidence
 ```
@@ -39,15 +39,15 @@ docs/                             design memo, Magicians post draft, Sepolia evi
 
 ```bash
 forge build --sizes                             # solc 0.8.24, via-IR, optimizer runs = 1; lib/forge-std is vendored
-forge test                                      # 33 tests
+forge test                                      # 42 tests
 npm install && node tools/vectors.js            # regenerate assets/erc-8536/vectors (ethers 6.13.4)
 python3 scripts/make-filing-package.py --allow-tbd   # dry run of the filing package and lints
 tools/sepolia/rehearse.sh                       # the full evidence run on a local anvil chain
 ```
 
-Runtime sizes under the pinned toolchain: `RecruitmentRegistry` 21,952 B; `PlacementLib` 8,545 B; `SwarmPlacementAdapter` 6,003 B; `TaskTenderSource` 1,011 B; `AscendingBidSelection` 1,503 B. The registry delegates selection and delivery to the external library; Foundry links it at deployment.
+Runtime sizes under the pinned toolchain: `RecruitmentRegistry` 22,273 B; `PlacementLib` 10,320 B; `SwarmPlacementAdapter` 6,003 B; `TaskTenderSource` 1,011 B; `AscendingBidSelection` 1,860 B; `NativeBondModule` 2,897 B; `ListScreen` 841 B. The registry delegates selection and delivery to the external library; Foundry links it at deployment.
 
-ERC-165 identifiers: `IRecruitmentRegistry` `0x79300075`, `IPlacementSink` `0x6840a6e6`, `IObligationSource` `0xd2c2a149`, `IScreeningModule` `0x02a549eb`, `ISelectionModule` `0x3372a1f4`, `IBondModule` `0xfd390f1e`.
+ERC-165 identifiers: `IRecruitmentRegistry` `0x3d678a22`, `IPlacementSink` `0x6840a6e6`, `IObligationSource` `0xd2c2a149`, `IScreeningModule` `0x02a549eb`, `ISelectionModule` `0x0ab56643`, `IBondModule` `0xfd390f1e`.
 
 ## Identifiers
 
@@ -59,20 +59,28 @@ ERC-165 identifiers: `IRecruitmentRegistry` `0x79300075`, `IPlacementSink` `0x68
 | action reference | `keccak256(<action label>)`, e.g. `review:internal`, `data:read-raw`, `publish:signoff` (conventions, not a registry) |
 | action root | Merkle root over sorted-pair `keccak256` of leaves `keccak256(abi.encodePacked(actionRef))` |
 | pool root | `keccak256(abi.encodePacked(placementIds))` in assent order at `closeIntake` |
+| inputs root | the selection module's commitment to its ranking inputs, returned by `snapshot` at `closeIntake`; `AscendingBidSelection`: `keccak256(abi.encodePacked(bids))` in frozen-pool order |
+| rank root | `keccak256(abi.encodePacked(order))` over the order the module returned, recorded by `selectByModule` |
+| module rule reference | `keccak256(abi.encode(module, poolRoot, inputsRoot))` |
 | assent digest | EIP-712, domain `STR` version `1`, type `Assent(roundId,account,roleId,termsHash,dataHash,actionRoot,bid,groupId,groupSize,expiresAt,revocable,charterHash,charterDeadline,charterSig,nonce,deadline)`; `charterSig` is `bytes`, encoded as its keccak256 |
 
 ## Sepolia
 
-`deployments/sepolia-r2.json` and `docs/sepolia-evidence.md` record the revision-2 deployment, the four cases and segment R2 (135 steps: 92 transactions, 5 of them refusals the step list expected, 41 reads and 2 timed waits) with every transaction hash, block, gas and the ratio to the local rehearsal under the Glamsterdam state-creation repricing; the signed batches, receipts, swarm packs and final state are under `deployments/sepolia-r2/`. Revision 2 contracts: `RecruitmentRegistry` `0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292` (linked to `PlacementLib` `0xDb7cf7d72dBAAf37051bd0Bd77f3c0429101ddDa`), `SwarmPlacementAdapter` `0x73ba056ED973FE086380b45ce6CdbA8f3Cc65aD0`, `TaskTenderSource` `0x0468884F369cD2392ee924af569e383907DcA2E3`, `AscendingBidSelection` `0x3b206701014A942248C7FB698FdA698F9fcb0E8e`, `NativeBondModule` `0x3C30c87D03487241CcC12384Af5f4E471fFa1477`. The revision-1 run (registry `0x4CE863b29b5ff467BE3A2008774c275d711A5604`) stays recorded in `deployments/sepolia.json`, `deployments/sepolia/` and `docs/sepolia-evidence-r1.md`. Schemas are published under `https://finchtech.ai/schemas/str/`.
+`deployments/sepolia-r3.json` and `docs/sepolia-evidence.md` record the revision-3 deployment, the four cases, segment R2 and segment R3 (150 steps: 99 transactions and 49 reads; one ballot of Case C reverted after the broadcasting machine went offline past the council's ballot window, and the evidence records the incident and the recovery) with every transaction hash, block, gas and the ratio to the local rehearsal; the signed batches, receipts, swarm packs and final state are under `deployments/sepolia-r3/`. Revision 3 contracts: `RecruitmentRegistry` `0x78c96BD77944a10a2E964AC7B9D977D0d6070d99` (linked to `PlacementLib` `0x4940E615d74758c921757b1622D09043924629Af`), `SwarmPlacementAdapter` `0x7Ef5687997Bdb7a52FC337C119C51064D7b8BFd2`, `TaskTenderSource` `0x7C154e5cD6d8a75F05f1CBEBC431B8Ee19b0EA87`, `AscendingBidSelection` `0x757D6DaaB993A187026033bd2cC711765cf71950`, `NativeBondModule` `0x6Ba5538944Eea6a63e0A50599163CAA00bAa1ff8`, council `SwarmDecisionAdapter` `0x7e153FCEDcCa31a4C4BBc66098007E8f24fd1Eb0`. Case A reads the frozen pool back and recomputes the module's inputs commitment and order from the chain alone; both match the round's record. The revision-2 run (registry `0x51592Eba5fdb535B50DaBd59Ff9FD957c9FF8292`) stays recorded in `deployments/sepolia-r2.json`, `deployments/sepolia-r2/` and `docs/sepolia-evidence-r2.md`, the revision-1 run (registry `0x4CE863b29b5ff467BE3A2008774c275d711A5604`) in `deployments/sepolia.json`, `deployments/sepolia/` and `docs/sepolia-evidence-r1.md`. Schemas are published under `https://finchtech.ai/schemas/str/`.
 
 ## Revisions
 
+- **Revision 3 (v0.3.0, 2026-12-19).** Terms after delivery change only by offer and acceptance: the call's recruiter offers new terms and an action root against the receipt's current terms version (`offerTerms`), the account accepts exactly what is on offer against the same version (`reaffirm`), the new version replaces only the version it names and the offer is spent; a member can no longer write itself an action root (Section 8). A ranking module commits to its inputs when the pool freezes (`ISelectionModule.snapshot`, called once by `closeIntake`), ranks the frozen pool rather than the live one, and the registry records the inputs root and the hash of the order it applied (`rankRoot`); the module rule reference covers the inputs root (Section 7). `IRecruitmentRegistry` is now `0x3d678a22` and `ISelectionModule` `0x0ab56643`; the other four identifiers and the assent digest are unchanged. Nine tests bring the suite to 42, among them the three scenarios of the reaffirmation finding. The Sepolia run was repeated on the revised contracts, with a segment R3 that executes the two new refusals on chain.
 - **Revision 2 (v0.2.0, 2026-12-08).** `NativeBondModule.deposit` takes the round and derives the placement id from it and the caller, so a deposit can only be made by the placement's own account, and `reclaim` clears the depositor record; the ERC now requires both of any bond module (Section 10). The EIP-712 `Assent` type covers every field of the assent input, `charterDeadline` and `charterSig` (as `bytes`, hashed) included, so a relayed `assentBySig` cannot carry substituted charter data (Sections 6 and 12); the assent-digest vector is recomputed and the six ERC-165 identifiers are unchanged. Two negative tests, `test_depositByThirdPartyRefused` and `test_assentBySigWithWrongCharterSigRefused`, bring the suite to 33. The Sepolia run was repeated on the revised contracts, with a segment that executes both refusals on chain.
 - **Revision 1 (v0.1.0, 2026-12-05).** First filing; its Sepolia run is kept as `deployments/sepolia.json`, `deployments/sepolia/` and `docs/sepolia-evidence-r1.md`.
 
 ## Acknowledgements
 
-The two fixes of revision 2 answer findings reported by Zealynx on the Ethereum Magicians thread (topic 30609): a griefing path in the reference bond module, where a third party's pre-emptive deposit left a depositor record that survived `reclaim`, and assent signatures that did not cover the carried charter fields.
+Findings reported on the Ethereum Magicians thread (topic 30609) shaped two revisions:
+
+- **Zealynx** — revision 2: a griefing path in the reference bond module, where a third party's preemptive deposit left a depositor record that survived `reclaim`, and assent signatures that did not cover the carried charter fields.
+- **ted0x** — revision 3: `reaffirm` let a member replace its own terms and action root unilaterally, so `authorizedFor` could answer yes for actions nobody granted; the three scenarios ted0x wrote for it (a worker adding publication, a reviewer adding publication, a version with no base) are carried in `test/STRReaffirm.t.sol`, the first two now as refusals and the third as a version chain.
+- **Revinand** — revision 3: a selection module ranking on live state made the order depend on when `selectByModule` was called and left nothing to recompute it against.
 
 ## License
 

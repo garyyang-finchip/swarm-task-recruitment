@@ -119,7 +119,11 @@ contract STRCaseA is STRBase {
         assertEq(uint8(placement(pw3).selection), uint8(T.Selection.DELIVERABLE)); // worker max 0 = unbounded
         assertEq(uint8(placement(pw1).selection), uint8(T.Selection.DELIVERABLE));
         assertEq(uint8(placement(prv).selection), uint8(T.Selection.DELIVERABLE));
-        assertEq(placement(pw2).ruleRef, keccak256(abi.encode(address(ranked), str.getRound(rA).poolRoot)));
+        // what a verifier needs later is on record: the frozen pool, the module's input commitment and the order applied
+        T.Round memory r = str.getRound(rA);
+        assertEq(r.inputsRoot, ranked.snapshot(rA, pool));
+        assertEq(r.rankRoot, keccak256(abi.encodePacked(order)));
+        assertEq(placement(pw2).ruleRef, keccak256(abi.encode(address(ranked), r.poolRoot, r.inputsRoot)));
     }
 
     function _a5_deliver() internal {
